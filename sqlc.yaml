@@ -1,0 +1,16 @@
+version: "2"
+sql:
+  - engine: sqlite
+    schema: database/migrations
+    queries: database/queries
+    gen:
+      go:
+        package: sqlc
+        out: database/sqlc
+        emit_json_tags: true
+        emit_empty_slices: true
+        overrides:
+          - column: users.id
+            go_type: github.com/google/uuid.UUID
+          - column: user_stats.user_id
+            go_type: github.com/google/uuid.UUID
