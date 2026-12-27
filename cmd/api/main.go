@@ -74,7 +74,13 @@ func run(cfg config.Config) error {
 		Games: games,
 		Hub:   hub,
 	}
-	srv := server.New(cfg, api)
+	botRoutes, stopBots, err := addBots(ctx, db, games)
+	if err != nil {
+		return err
+	}
+	defer stopBots()
+
+	srv := server.New(cfg, api, botRoutes)
 
 	errCh := make(chan error, 1)
 	go func() {
