@@ -27,6 +27,7 @@ type Game struct {
 	MaxPlayers int        `json:"max_players"` // 0 means no limit
 	Status     GameStatus `json:"status"`
 	CreatedAt  time.Time  `json:"created_at"`
+	MapID      *uuid.UUID `json:"map_id"` // nil if the map was deleted
 }
 
 // State is one saved snapshot of a game.

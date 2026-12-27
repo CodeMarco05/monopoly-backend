@@ -7,6 +7,8 @@ import (
 	"slices"
 
 	"github.com/google/uuid"
+
+	"github.com/CodeMarco05/monopoly-backend/internal/board"
 )
 
 // State is the complete state of a running game. It is saved as JSON.
@@ -16,7 +18,11 @@ type State struct {
 	Players []Player `json:"players"` // in seat order
 	// Phases is a stack. The last one is active. An interruption like an
 	// auction is pushed on top and popped when it is over.
-	Phases []Phase `json:"phases"`
+	Phases   []Phase `json:"phases"`
+	Rolled   bool    `json:"rolled"`    // the current player has rolled
+	LastRoll []int   `json:"last_roll"` // the dice of the latest roll
+	// Data holds what modules need to remember, by key. See Load and Store.
+	Data map[string]json.RawMessage `json:"data"`
 }
 
 // Phase is a step of the game together with its meta information.
@@ -29,7 +35,8 @@ type Phase struct {
 type Player struct {
 	ID       uuid.UUID `json:"id"`
 	Cash     int       `json:"cash"`
-	Lots     []string  `json:"lots"`
+	Position string    `json:"position"` // field ID
+	Lots     []string  `json:"lots"`     // field IDs
 	Statuses []Status  `json:"statuses"`
 }
 
@@ -41,15 +48,17 @@ type Status struct {
 	Data      json.RawMessage `json:"data,omitempty"`
 }
 
-const startCash = 1500
-
-// NewState returns the first state of a game. ids are in seat order.
-func NewState(ids []uuid.UUID) State {
+// NewState returns the first state of a game on a map. ids are in seat
+// order.
+func NewState(m board.Map, ids []uuid.UUID) State {
 	players := make([]Player, len(ids))
 	for i, id := range ids {
-		players[i] = Player{ID: id, Cash: startCash, Lots: []string{}, Statuses: []Status{}}
+		players[i] = Player{
+			ID: id, Cash: m.Settings.StartCash, Position: m.Start,
+			Lots: []string{}, Statuses: []Status{},
+		}
 	}
-	return State{Turn: 1, Players: players, Phases: []Phase{{Name: PhaseTurn}}}
+	return State{Turn: 1, Players: players, Phases: []Phase{{Name: PhaseTurn}}, LastRoll: []int{}, Data: map[string]json.RawMessage{}}
 }
 
 // Phase returns the active phase.
@@ -79,6 +88,38 @@ func (s *State) PopPhase() {
 func (s *State) Player(id uuid.UUID) *Player {
 	for i := range s.Players {
 		if s.Players[i].ID == id {
+			return &s.Players[i]
+		}
+	}
+	return nil
+}
+
+// Load reads module data into v. Without data v is left as it is.
+func (s *State) Load(key string, v any) error {
+	raw, ok := s.Data[key]
+	if !ok {
+		return nil
+	}
+	return json.Unmarshal(raw, v)
+}
+
+// Store saves module data.
+func (s *State) Store(key string, v any) error {
+	raw, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	if s.Data == nil {
+		s.Data = map[string]json.RawMessage{}
+	}
+	s.Data[key] = raw
+	return nil
+}
+
+// Owner returns the player who owns a lot, or nil.
+func (s *State) Owner(lot string) *Player {
+	for i := range s.Players {
+		if slices.Contains(s.Players[i].Lots, lot) {
 			return &s.Players[i]
 		}
 	}

@@ -22,6 +22,8 @@ type Game struct {
 	CreatedAt    time.Time      `json:"created_at"`
 	StartedAt    sql.NullTime   `json:"started_at"`
 	FinishedAt   sql.NullTime   `json:"finished_at"`
+	MapID        uuid.NullUUID  `json:"map_id"`
+	Board        string         `json:"board"`
 }
 
 type GamePlayer struct {
@@ -38,6 +40,16 @@ type GameState struct {
 	Action    string    `json:"action"`
 	State     string    `json:"state"`
 	CreatedAt time.Time `json:"created_at"`
+}
+
+type Map struct {
+	ID         uuid.UUID `json:"id"`
+	OwnerID    uuid.UUID `json:"owner_id"`
+	Name       string    `json:"name"`
+	Public     bool      `json:"public"`
+	Definition string    `json:"definition"`
+	CreatedAt  time.Time `json:"created_at"`
+	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 type User struct {

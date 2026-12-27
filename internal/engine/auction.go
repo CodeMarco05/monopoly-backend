@@ -20,91 +20,87 @@ type Auction struct {
 	Passed     []uuid.UUID `json:"passed"`
 }
 
-func auctionActions() []Action {
+// BidRange are the choices of the bid action.
+type BidRange struct {
+	Min int `json:"min"`
+	Max int `json:"max"`
+}
+
+// Auctions lets all players bid for a lot.
+func Auctions(r *Registry) {
 	// canBid is true for players who are still in and not already leading.
-	canBid := func(s *State, p *Player) bool {
-		a, err := auction(s)
+	canBid := func(c *Context, p *Player) bool {
+		a, err := auction(c)
 		return err == nil && a.HighBidder != p.ID && !slices.Contains(a.Passed, p.ID)
 	}
-
-	return []Action{
-		{
-			// TODO: the lot has to come from the board once there is one.
-			Name:  "start_auction",
-			Phase: PhaseTurn,
-			Available: func(s *State, p *Player) bool {
-				return s.IsTurn(p.ID) && p.Status(StatusPrison) == nil
-			},
-			Apply: startAuction,
+	r.Action(Action{
+		Name:      "bid",
+		Phase:     PhaseAuction,
+		Available: canBid,
+		Choices: func(c *Context, p *Player) any {
+			a, _ := auction(c)
+			return BidRange{Min: a.HighBid + 1, Max: p.Cash}
 		},
-		{Name: "bid", Phase: PhaseAuction, Available: canBid, Apply: bid},
-		{Name: "pass", Phase: PhaseAuction, Available: canBid, Apply: pass},
-	}
+		Apply: bid,
+	})
+	r.Action(Action{Name: "pass", Phase: PhaseAuction, Available: canBid, Apply: pass})
 }
 
-func startAuction(s *State, _ *Player, params json.RawMessage) error {
-	var in struct {
-		Lot string `json:"lot"`
-	}
-	if err := json.Unmarshal(params, &in); err != nil || in.Lot == "" {
-		return fmt.Errorf("%w: lot is required", ErrInvalidMove)
-	}
-	for _, p := range s.Players {
-		if slices.Contains(p.Lots, in.Lot) {
-			return fmt.Errorf("%w: lot already has an owner", ErrInvalidMove)
-		}
-	}
-	return s.PushPhase(PhaseAuction, Auction{Lot: in.Lot, Passed: []uuid.UUID{}})
+func startAuction(c *Context, lot string) error {
+	return c.PushPhase(PhaseAuction, Auction{Lot: lot, Passed: []uuid.UUID{}})
 }
 
-func bid(s *State, p *Player, params json.RawMessage) error {
-	var in struct {
+func bid(c *Context, p *Player, params json.RawMessage) error {
+	in, err := decode[struct {
 		Amount int `json:"amount"`
-	}
-	a, err := auction(s)
+	}](params)
 	if err != nil {
 		return err
 	}
-	if err := json.Unmarshal(params, &in); err != nil || in.Amount <= a.HighBid {
+	a, err := auction(c)
+	if err != nil {
+		return err
+	}
+	if in.Amount <= a.HighBid {
 		return fmt.Errorf("%w: bid must be higher than %d", ErrInvalidMove, a.HighBid)
 	}
 	if in.Amount > p.Cash {
 		return fmt.Errorf("%w: not enough cash", ErrInvalidMove)
 	}
 	a.HighBid, a.HighBidder = in.Amount, p.ID
-	return settle(s, a)
+	return settle(c, a)
 }
 
-func pass(s *State, p *Player, _ json.RawMessage) error {
-	a, err := auction(s)
+func pass(c *Context, p *Player, _ json.RawMessage) error {
+	a, err := auction(c)
 	if err != nil {
 		return err
 	}
 	a.Passed = append(a.Passed, p.ID)
-	return settle(s, a)
+	return settle(c, a)
 }
 
 // settle ends the auction once nobody is left to outbid the leader, and
 // otherwise stores the changed auction.
-func settle(s *State, a Auction) error {
-	open := slices.ContainsFunc(s.Players, func(p Player) bool {
+func settle(c *Context, a Auction) error {
+	open := slices.ContainsFunc(c.Players, func(p Player) bool {
 		return p.ID != a.HighBidder && !slices.Contains(a.Passed, p.ID)
 	})
 	if open {
 		raw, err := json.Marshal(a)
-		s.Phase().Data = raw
+		c.Phase().Data = raw
 		return err
 	}
-	if winner := s.Player(a.HighBidder); winner != nil {
+	if winner := c.Player(a.HighBidder); winner != nil {
 		winner.Cash -= a.HighBid
 		winner.Lots = append(winner.Lots, a.Lot)
 	}
-	s.PopPhase()
+	c.PopPhase()
 	return nil
 }
 
-func auction(s *State) (Auction, error) {
+func auction(c *Context) (Auction, error) {
 	var a Auction
-	err := json.Unmarshal(s.Phase().Data, &a)
+	err := json.Unmarshal(c.Phase().Data, &a)
 	return a, err
 }

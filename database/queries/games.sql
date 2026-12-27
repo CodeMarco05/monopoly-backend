@@ -1,6 +1,6 @@
 -- name: CreateGame :one
-INSERT INTO games (id, name, owner_id, password_hash, max_players)
-VALUES (?, ?, ?, ?, ?)
+INSERT INTO games (id, name, owner_id, password_hash, max_players, map_id, board)
+VALUES (?, ?, ?, ?, ?, ?, ?)
 RETURNING *;
 
 -- name: GetGame :one

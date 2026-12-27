@@ -10,6 +10,7 @@ import (
 
 	"github.com/CodeMarco05/monopoly-backend/database"
 	"github.com/CodeMarco05/monopoly-backend/database/sqlc"
+	"github.com/CodeMarco05/monopoly-backend/internal/board/boardtest"
 	"github.com/CodeMarco05/monopoly-backend/internal/engine"
 )
 
@@ -32,6 +33,15 @@ func setup(t *testing.T, users int) (*Games, []uuid.UUID) {
 	return s, ids
 }
 
+func newMap(t *testing.T, s *Games, owner uuid.UUID) uuid.UUID {
+	t.Helper()
+	m, err := NewMaps(s.db).Create(t.Context(), owner, MapInput{Name: "test", Definition: boardtest.Crossing()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m.ID
+}
+
 func wantErr(t *testing.T, got, want error) {
 	t.Helper()
 	if !errors.Is(got, want) {
@@ -44,7 +54,7 @@ func TestGameLifecycle(t *testing.T) {
 	s, u := setup(t, 3)
 	owner, guest, stranger := u[0], u[1], u[2]
 
-	game, err := s.Create(ctx, owner, NewGame{Name: "private", Password: "secret"})
+	game, err := s.Create(ctx, owner, NewGame{Name: "private", Password: "secret", MapID: newMap(t, s, owner)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -61,7 +71,7 @@ func TestGameLifecycle(t *testing.T) {
 	if len(options) == 0 {
 		t.Fatal("owner has no options on the first turn")
 	}
-	move := Move{BaseVersion: 1, Action: "end_turn"}
+	move := Move{BaseVersion: 1, Action: "roll"}
 	_, err = s.Act(ctx, game.ID, guest, move)
 	wantErr(t, err, engine.ErrNotAvailable)
 	_, err = s.Act(ctx, game.ID, owner, move)
@@ -71,7 +81,7 @@ func TestGameLifecycle(t *testing.T) {
 
 	current, err := s.Current(ctx, game.ID, guest)
 	wantErr(t, err, nil)
-	if current.Version != 2 || current.Action != "end_turn" {
+	if current.Version != 2 || current.Action != "roll" {
 		t.Fatalf("unexpected state: %+v", current)
 	}
 	_, err = s.Replay(ctx, game.ID, stranger)
@@ -97,8 +107,10 @@ func TestPlayerLimit(t *testing.T) {
 	ctx := t.Context()
 	s, u := setup(t, 12)
 
+	mapID := newMap(t, s, u[0])
+
 	for _, tt := range []struct{ limit, want int }{{limit: 4, want: 4}, {limit: 0, want: 12}} {
-		game, err := s.Create(ctx, u[0], NewGame{Name: "public", MaxPlayers: tt.limit})
+		game, err := s.Create(ctx, u[0], NewGame{Name: "public", MaxPlayers: tt.limit, MapID: mapID})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -119,6 +131,6 @@ func TestPlayerLimit(t *testing.T) {
 		}
 	}
 
-	_, err := s.Create(ctx, u[0], NewGame{Name: "x", MaxPlayers: 1})
+	_, err := s.Create(ctx, u[0], NewGame{Name: "x", MaxPlayers: 1, MapID: mapID})
 	wantErr(t, err, ErrInvalidInput)
 }

@@ -28,3 +28,9 @@ sql:
             go_type: github.com/google/uuid.UUID
           - column: game_states.actor_id
             go_type: github.com/google/uuid.UUID
+          - column: maps.id
+            go_type: github.com/google/uuid.UUID
+          - column: maps.owner_id
+            go_type: github.com/google/uuid.UUID
+          - column: games.map_id
+            go_type: github.com/google/uuid.NullUUID

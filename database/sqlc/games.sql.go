@@ -28,9 +28,9 @@ func (q *Queries) AddPlayer(ctx context.Context, arg AddPlayerParams) error {
 }
 
 const createGame = `-- name: CreateGame :one
-INSERT INTO games (id, name, owner_id, password_hash, max_players)
-VALUES (?, ?, ?, ?, ?)
-RETURNING id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at
+INSERT INTO games (id, name, owner_id, password_hash, max_players, map_id, board)
+VALUES (?, ?, ?, ?, ?, ?, ?)
+RETURNING id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board
 `
 
 type CreateGameParams struct {
@@ -39,6 +39,8 @@ type CreateGameParams struct {
 	OwnerID      uuid.UUID      `json:"owner_id"`
 	PasswordHash sql.NullString `json:"password_hash"`
 	MaxPlayers   sql.NullInt64  `json:"max_players"`
+	MapID        uuid.NullUUID  `json:"map_id"`
+	Board        string         `json:"board"`
 }
 
 func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, error) {
@@ -48,6 +50,8 @@ func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, e
 		arg.OwnerID,
 		arg.PasswordHash,
 		arg.MaxPlayers,
+		arg.MapID,
+		arg.Board,
 	)
 	var i Game
 	err := row.Scan(
@@ -61,6 +65,8 @@ func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, e
 		&i.CreatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.MapID,
+		&i.Board,
 	)
 	return i, err
 }
@@ -81,7 +87,7 @@ func (q *Queries) FinishGame(ctx context.Context, arg FinishGameParams) error {
 }
 
 const getGame = `-- name: GetGame :one
-SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at FROM games WHERE id = ?
+SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board FROM games WHERE id = ?
 `
 
 func (q *Queries) GetGame(ctx context.Context, id uuid.UUID) (Game, error) {
@@ -98,6 +104,8 @@ func (q *Queries) GetGame(ctx context.Context, id uuid.UUID) (Game, error) {
 		&i.CreatedAt,
 		&i.StartedAt,
 		&i.FinishedAt,
+		&i.MapID,
+		&i.Board,
 	)
 	return i, err
 }
@@ -187,7 +195,7 @@ func (q *Queries) ListStates(ctx context.Context, gameID uuid.UUID) ([]GameState
 }
 
 const listUserGames = `-- name: ListUserGames :many
-SELECT games.id, games.name, games.owner_id, games.password_hash, games.max_players, games.status, games.winner_id, games.created_at, games.started_at, games.finished_at FROM games
+SELECT games.id, games.name, games.owner_id, games.password_hash, games.max_players, games.status, games.winner_id, games.created_at, games.started_at, games.finished_at, games.map_id, games.board FROM games
 JOIN game_players ON game_players.game_id = games.id
 WHERE game_players.user_id = ?
 ORDER BY games.created_at DESC
@@ -214,6 +222,8 @@ func (q *Queries) ListUserGames(ctx context.Context, userID uuid.UUID) ([]Game, 
 			&i.CreatedAt,
 			&i.StartedAt,
 			&i.FinishedAt,
+			&i.MapID,
+			&i.Board,
 		); err != nil {
 			return nil, err
 		}
@@ -229,7 +239,7 @@ func (q *Queries) ListUserGames(ctx context.Context, userID uuid.UUID) ([]Game, 
 }
 
 const listWaitingGames = `-- name: ListWaitingGames :many
-SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at FROM games WHERE status = 'waiting' ORDER BY created_at DESC
+SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board FROM games WHERE status = 'waiting' ORDER BY created_at DESC
 `
 
 func (q *Queries) ListWaitingGames(ctx context.Context) ([]Game, error) {
@@ -252,6 +262,8 @@ func (q *Queries) ListWaitingGames(ctx context.Context) ([]Game, error) {
 			&i.CreatedAt,
 			&i.StartedAt,
 			&i.FinishedAt,
+			&i.MapID,
+			&i.Board,
 		); err != nil {
 			return nil, err
 		}

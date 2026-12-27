@@ -1,11 +1,15 @@
 package engine
 
-import "encoding/json"
+import (
+	"encoding/json"
+	"errors"
+	"slices"
+
+	"github.com/CodeMarco05/monopoly-backend/internal/board"
+)
 
 // StatusPrison marks a player who is in prison. Its data is Prison.
 const StatusPrison = "prison"
-
-const bail = 50
 
 // Prison is the meta information of StatusPrison.
 type Prison struct {
@@ -13,25 +17,57 @@ type Prison struct {
 	TurnsLeft int    `json:"turns_left"`
 }
 
-func prisonActions() []Action {
-	return []Action{{
+// PrisonRules holds everything about being in prison. No other module
+// needs to know about it.
+func PrisonRules(r *Registry) {
+	r.Guard(func(_ *Context, p *Player, action string) bool {
+		return action != "roll" || p.Status(StatusPrison) == nil
+	})
+
+	r.Action(Action{
 		Name:  "pay_bail",
 		Phase: PhaseTurn,
-		Available: func(s *State, p *Player) bool {
-			return s.IsTurn(p.ID) && p.Status(StatusPrison) != nil && p.Cash >= bail
+		Available: func(c *Context, p *Player) bool {
+			rules := c.Board.Settings
+			return rules.BailAllowed && c.IsTurn(p.ID) && p.Status(StatusPrison) != nil && p.Cash >= rules.Bail
 		},
-		Apply: func(_ *State, p *Player, _ json.RawMessage) error {
-			p.Cash -= bail
+		Apply: func(c *Context, p *Player, _ json.RawMessage) error {
+			p.Cash -= c.Board.Settings.Bail
 			p.RemoveStatus(StatusPrison)
 			return nil
 		},
-	}}
+	})
+
+	On(r, goToPrison)
+	On(r, servePrisonTurn)
+	On(r, func(c *Context, e *RentDue) error {
+		if e.Owner.Status(StatusPrison) != nil && !c.Board.Settings.PrisonRent {
+			e.Waived = true
+		}
+		return nil
+	})
 }
 
-// servePrisonTurn counts down the sentence at the end of a turn.
-func servePrisonTurn(p *Player) error {
-	status := p.Status(StatusPrison)
-	if status == nil {
+func goToPrison(c *Context, e *Landed) error {
+	if e.Field.Type != board.TypeGoToPrison {
+		return nil
+	}
+	i := slices.IndexFunc(c.Board.Fields, func(f board.Field) bool { return f.Type == board.TypePrison })
+	if i < 0 {
+		return errors.New("map has no prison")
+	}
+	e.Player.Position = c.Board.Fields[i].ID
+	return e.Player.SetStatus(StatusPrison, c.Turn, Prison{
+		Reason:    board.TypeGoToPrison,
+		TurnsLeft: c.Board.Settings.PrisonTurns,
+	})
+}
+
+// servePrisonTurn counts down the sentence at the end of a turn. The turn
+// in which the player was sent there does not count.
+func servePrisonTurn(c *Context, e *TurnEnding) error {
+	status := e.Player.Status(StatusPrison)
+	if status == nil || status.SinceTurn == c.Turn {
 		return nil
 	}
 	var prison Prison
@@ -40,8 +76,8 @@ func servePrisonTurn(p *Player) error {
 	}
 	prison.TurnsLeft--
 	if prison.TurnsLeft <= 0 {
-		p.RemoveStatus(StatusPrison)
+		e.Player.RemoveStatus(StatusPrison)
 		return nil
 	}
-	return p.SetStatus(StatusPrison, status.SinceTurn, prison)
+	return e.Player.SetStatus(StatusPrison, status.SinceTurn, prison)
 }

@@ -13,13 +13,14 @@ import (
 	"golang.org/x/crypto/bcrypt"
 
 	"github.com/CodeMarco05/monopoly-backend/database/sqlc"
+	"github.com/CodeMarco05/monopoly-backend/internal/board"
 	"github.com/CodeMarco05/monopoly-backend/internal/domain"
 	"github.com/CodeMarco05/monopoly-backend/internal/engine"
 )
 
 // Errors returned by Games. Check them with errors.Is.
 var (
-	ErrNotFound         = errors.New("game not found")
+	ErrNotFound         = errors.New("not found")
 	ErrInvalidInput     = errors.New("invalid input")
 	ErrWrongPassword    = errors.New("wrong password")
 	ErrGameFull         = errors.New("game is full")
@@ -46,8 +47,12 @@ func NewGames(db *sql.DB) *Games {
 // NewGame describes a game to create.
 type NewGame struct {
 	Name       string
+	MapID      uuid.UUID
 	Password   string // empty for a public game
 	MaxPlayers int    // 0 for no limit
+	// Settings overrides single settings of the map, as JSON like
+	// {"start_cash":2000}. Empty keeps the map's preset.
+	Settings json.RawMessage
 }
 
 // Create stores a new game and adds its owner as the first player.
@@ -74,13 +79,34 @@ func (s *Games) Create(ctx context.Context, ownerID uuid.UUID, in NewGame) (doma
 
 	var game sqlc.Game
 	err := s.inTx(ctx, func(q *sqlc.Queries) error {
-		var err error
+		m, err := getVisibleMap(ctx, q, in.MapID, ownerID)
+		if err != nil {
+			return err
+		}
+		def, err := decodeMap(m.Definition)
+		if err != nil {
+			return err
+		}
+		if len(in.Settings) > 0 {
+			if err := json.Unmarshal(in.Settings, &def.Settings); err != nil {
+				return fmt.Errorf("%w: settings: %v", ErrInvalidInput, err)
+			}
+		}
+		if problems := def.Validate(); len(problems) > 0 {
+			return fmt.Errorf("%w: map is not playable: %s", ErrInvalidInput, strings.Join(problems, "; "))
+		}
+		snapshot, err := json.Marshal(def)
+		if err != nil {
+			return err
+		}
 		game, err = q.CreateGame(ctx, sqlc.CreateGameParams{
 			ID:           uuid.New(),
 			Name:         name,
 			OwnerID:      ownerID,
 			PasswordHash: hash,
 			MaxPlayers:   sql.NullInt64{Int64: int64(in.MaxPlayers), Valid: in.MaxPlayers != 0},
+			MapID:        uuid.NullUUID{UUID: m.ID, Valid: true},
+			Board:        string(snapshot),
 		})
 		if err != nil {
 			return err
@@ -176,7 +202,11 @@ func (s *Games) Start(ctx context.Context, gameID, userID uuid.UUID) error {
 		for i, p := range players {
 			ids[i] = p.UserID
 		}
-		initial, err := json.Marshal(engine.NewState(ids))
+		m, err := decodeMap(game.Board)
+		if err != nil {
+			return err
+		}
+		initial, err := json.Marshal(engine.NewState(m, ids))
 		if err != nil {
 			return err
 		}
@@ -203,14 +233,14 @@ func (s *Games) Act(ctx context.Context, gameID, userID uuid.UUID, m Move) (doma
 		if err := requireRunningPlayer(ctx, q, gameID, userID); err != nil {
 			return err
 		}
-		latest, state, err := latestState(ctx, q, gameID)
+		boardMap, latest, state, err := load(ctx, q, gameID)
 		if err != nil {
 			return err
 		}
 		if latest.Version != m.BaseVersion {
 			return ErrVersionConflict
 		}
-		next, err := s.engine.Apply(state, userID, m.Action, m.Params)
+		next, err := s.engine.Apply(boardMap, state, userID, m.Action, m.Params)
 		if err != nil {
 			return err
 		}
@@ -230,27 +260,48 @@ func (s *Games) Act(ctx context.Context, gameID, userID uuid.UUID, m Move) (doma
 }
 
 // Options returns the actions the player can take in a running game.
-func (s *Games) Options(ctx context.Context, gameID, userID uuid.UUID) ([]string, error) {
+func (s *Games) Options(ctx context.Context, gameID, userID uuid.UUID) ([]engine.Option, error) {
 	if err := requireRunningPlayer(ctx, s.q, gameID, userID); err != nil {
 		return nil, err
 	}
-	_, state, err := latestState(ctx, s.q, gameID)
+	m, _, state, err := load(ctx, s.q, gameID)
 	if err != nil {
 		return nil, err
 	}
-	return s.engine.Options(state, userID), nil
+	return s.engine.Options(m, state, userID), nil
 }
 
-func latestState(ctx context.Context, q *sqlc.Queries, gameID uuid.UUID) (sqlc.GameState, engine.State, error) {
-	row, err := q.GetLatestState(ctx, gameID)
+// Board returns the map a game is played on, for drawing it. Private
+// games only show it to their players.
+func (s *Games) Board(ctx context.Context, gameID, userID uuid.UUID) (board.Map, error) {
+	game, err := s.viewableGame(ctx, gameID, userID)
 	if err != nil {
-		return row, engine.State{}, err
+		return board.Map{}, err
 	}
-	var state engine.State
-	if err := json.Unmarshal([]byte(row.State), &state); err != nil {
-		return row, state, fmt.Errorf("decode state: %w", err)
+	return decodeMap(game.Board)
+}
+
+// load returns the map and the latest state of a running game.
+func load(ctx context.Context, q *sqlc.Queries, gameID uuid.UUID) (board.Map, sqlc.GameState, engine.State, error) {
+	var (
+		m     board.Map
+		row   sqlc.GameState
+		state engine.State
+	)
+	game, err := getGame(ctx, q, gameID)
+	if err != nil {
+		return m, row, state, err
 	}
-	return row, state, nil
+	if m, err = decodeMap(game.Board); err != nil {
+		return m, row, state, err
+	}
+	if row, err = q.GetLatestState(ctx, gameID); err != nil {
+		return m, row, state, err
+	}
+	if err = json.Unmarshal([]byte(row.State), &state); err != nil {
+		return m, row, state, fmt.Errorf("decode state: %w", err)
+	}
+	return m, row, state, nil
 }
 
 // Current returns the latest state of a started game, for players who
@@ -276,18 +327,8 @@ func (s *Games) Current(ctx context.Context, gameID, userID uuid.UUID) (domain.S
 // Replay returns all states in order. Public games can be replayed by
 // anyone, private games only by their players.
 func (s *Games) Replay(ctx context.Context, gameID, userID uuid.UUID) ([]domain.State, error) {
-	game, err := getGame(ctx, s.q, gameID)
-	if err != nil {
+	if _, err := s.viewableGame(ctx, gameID, userID); err != nil {
 		return nil, err
-	}
-	if game.PasswordHash.Valid {
-		players, err := s.q.ListPlayers(ctx, gameID)
-		if err != nil {
-			return nil, err
-		}
-		if !isPlayer(players, userID) {
-			return nil, ErrForbidden
-		}
 	}
 	rows, err := s.q.ListStates(ctx, gameID)
 	if err != nil {
@@ -330,15 +371,36 @@ func (s *Games) Finish(ctx context.Context, gameID, winnerID uuid.UUID) error {
 	})
 }
 
+// viewableGame returns a game if the user may watch it: anyone for public
+// games, only players for private ones.
+func (s *Games) viewableGame(ctx context.Context, gameID, userID uuid.UUID) (sqlc.Game, error) {
+	game, err := getGame(ctx, s.q, gameID)
+	if err != nil || !game.PasswordHash.Valid {
+		return game, err
+	}
+	players, err := s.q.ListPlayers(ctx, gameID)
+	if err != nil {
+		return sqlc.Game{}, err
+	}
+	if !isPlayer(players, userID) {
+		return sqlc.Game{}, ErrForbidden
+	}
+	return game, nil
+}
+
 // inTx runs fn in a transaction and commits if it succeeds.
 func (s *Games) inTx(ctx context.Context, fn func(*sqlc.Queries) error) error {
-	tx, err := s.db.BeginTx(ctx, nil)
+	return inTx(ctx, s.db, s.q, fn)
+}
+
+func inTx(ctx context.Context, db *sql.DB, q *sqlc.Queries, fn func(*sqlc.Queries) error) error {
+	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer func() { _ = tx.Rollback() }() // no-op after a commit
 
-	if err := fn(s.q.WithTx(tx)); err != nil {
+	if err := fn(q.WithTx(tx)); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -375,7 +437,12 @@ func isPlayer(players []sqlc.GamePlayer, userID uuid.UUID) bool {
 }
 
 func toGame(g sqlc.Game) domain.Game {
+	var mapID *uuid.UUID
+	if g.MapID.Valid {
+		mapID = &g.MapID.UUID
+	}
 	return domain.Game{
+		MapID:      mapID,
 		ID:         g.ID,
 		Name:       g.Name,
 		OwnerID:    g.OwnerID,

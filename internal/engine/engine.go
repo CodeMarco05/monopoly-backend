@@ -4,9 +4,11 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"slices"
+	"math/rand/v2"
 
 	"github.com/google/uuid"
+
+	"github.com/CodeMarco05/monopoly-backend/internal/board"
 )
 
 // Errors returned by Apply. Check them with errors.Is.
@@ -15,73 +17,121 @@ var (
 	ErrInvalidMove  = errors.New("invalid move")
 )
 
-// Action is something a player can do. To add a new option to the game,
-// define an Action and add it to Rules.
-type Action struct {
-	Name  string
-	Phase string // phase in which the action exists
-	// Available reports whether this player may use the action now.
-	// It must not change the state.
-	Available func(s *State, p *Player) bool
-	// Apply performs the action. params is what the client sent and has
-	// to be validated.
-	Apply func(s *State, p *Player, params json.RawMessage) error
+// Context is what rules work on: the state, which they may change, and
+// the map and dice, which are fixed.
+type Context struct {
+	*State
+	Board board.Map
+	Dice  func(count, sides int) []int
+
+	engine *Engine
 }
 
-// Engine knows all actions of a set of rules.
-type Engine struct {
-	actions []Action
-}
-
-// New returns an engine with the given actions. It panics if a phase has
-// two actions of the same name.
-func New(actions ...Action) *Engine {
-	seen := map[[2]string]bool{}
-	for _, a := range actions {
-		key := [2]string{a.Phase, a.Name}
-		if seen[key] {
-			panic(fmt.Sprintf("engine: duplicate action %q in phase %q", a.Name, a.Phase))
+// Allowed reports whether no rule forbids the player this action.
+func (c *Context) Allowed(p *Player, action string) bool {
+	for _, guard := range c.engine.guards {
+		if !guard(c, p, action) {
+			return false
 		}
-		seen[key] = true
 	}
-	return &Engine{actions: slices.Clone(actions)}
+	return true
 }
 
-// Options returns the names of the actions the player can use now.
-func (e *Engine) Options(s State, playerID uuid.UUID) []string {
-	options := []string{}
+// Rule reports whether the map turns on the optional rule with this name,
+// and reads its settings into v.
+func (c *Context) Rule(name string, v any) bool {
+	raw, ok := c.Board.Settings.Rules[name]
+	return ok && json.Unmarshal(raw, v) == nil
+}
+
+// Option is something a player can do right now.
+type Option struct {
+	Name string `json:"name"`
+	// Choices describes the accepted parameters, so a client can offer
+	// them. It is nil for actions without parameters.
+	Choices any `json:"choices,omitempty"`
+}
+
+// Engine runs a set of modules.
+type Engine struct {
+	// Dice rolls the dice. Tests can replace it.
+	Dice func(count, sides int) []int
+	registry
+}
+
+// New returns an engine with the rules of the given modules. Hooks run in
+// the order of the modules. It panics on a duplicate action.
+func New(modules ...Module) *Engine {
+	e := &Engine{Dice: rollDice, registry: newRegistry()}
+	for _, m := range modules {
+		m(&Registry{&e.registry})
+	}
+	return e
+}
+
+func rollDice(count, sides int) []int {
+	dice := make([]int, count)
+	for i := range dice {
+		dice[i] = rand.IntN(sides) + 1
+	}
+	return dice
+}
+
+// Options returns what the player can do now.
+func (e *Engine) Options(m board.Map, s State, playerID uuid.UUID) []Option {
+	options := []Option{}
+	c := &Context{State: &s, Board: m, Dice: e.Dice, engine: e}
 	p := s.Player(playerID)
 	if p == nil {
 		return options
 	}
 	for _, a := range e.actions {
-		if a.Phase == s.Phase().Name && a.Available(&s, p) {
-			options = append(options, a.Name)
+		if !e.usable(c, p, a) {
+			continue
 		}
+		option := Option{Name: a.Name}
+		if a.Choices != nil {
+			option.Choices = a.Choices(c, p)
+		}
+		options = append(options, option)
 	}
 	return options
 }
 
 // Apply performs an action and returns the new state. The given state is
-// not changed.
-func (e *Engine) Apply(s State, playerID uuid.UUID, name string, params json.RawMessage) (State, error) {
+// not changed, also not if a rule fails halfway.
+func (e *Engine) Apply(m board.Map, s State, playerID uuid.UUID, name string, params json.RawMessage) (State, error) {
 	next, err := clone(s)
 	if err != nil {
 		return State{}, err
 	}
+	c := &Context{State: &next, Board: m, Dice: e.Dice, engine: e}
 	p := next.Player(playerID)
 	if p == nil {
 		return State{}, ErrNotAvailable
 	}
 	for _, a := range e.actions {
-		if a.Name == name && a.Phase == next.Phase().Name && a.Available(&next, p) {
-			if err := a.Apply(&next, p, params); err != nil {
+		if a.Name == name && e.usable(c, p, a) {
+			if err := a.Apply(c, p, params); err != nil {
 				return State{}, err
 			}
 			return next, nil
 		}
 	}
 	return State{}, ErrNotAvailable
+}
+
+func (e *Engine) usable(c *Context, p *Player, a Action) bool {
+	return a.Phase == c.Phase().Name && c.Allowed(p, a.Name) && a.Available(c, p)
+}
+
+// decode reads the parameters of an action.
+func decode[T any](params json.RawMessage) (T, error) {
+	var v T
+	if err := json.Unmarshal(params, &v); err != nil {
+		return v, fmt.Errorf("%w: bad parameters", ErrInvalidMove)
+	}
+	return v, nil
 }
 
 func clone(s State) (State, error) {
