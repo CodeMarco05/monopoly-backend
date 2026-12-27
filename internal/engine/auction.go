@@ -47,6 +47,7 @@ func Auctions(r *Registry) {
 }
 
 func startAuction(c *Context, lot string) error {
+	c.Record(Entry{Type: LogAuctionStarted, Player: c.Players[c.Current].ID, Lot: lot})
 	return c.PushPhase(PhaseAuction, Auction{Lot: lot, Passed: []uuid.UUID{}})
 }
 
@@ -68,6 +69,7 @@ func bid(c *Context, p *Player, params json.RawMessage) error {
 		return fmt.Errorf("%w: not enough cash", ErrInvalidMove)
 	}
 	a.HighBid, a.HighBidder = in.Amount, p.ID
+	c.Record(Entry{Type: LogBid, Player: p.ID, Lot: a.Lot, Amount: in.Amount})
 	return settle(c, a)
 }
 
@@ -77,6 +79,7 @@ func pass(c *Context, p *Player, _ json.RawMessage) error {
 		return err
 	}
 	a.Passed = append(a.Passed, p.ID)
+	c.Record(Entry{Type: LogPassed, Player: p.ID, Lot: a.Lot})
 	return settle(c, a)
 }
 
@@ -94,6 +97,11 @@ func settle(c *Context, a Auction) error {
 	if winner := c.Player(a.HighBidder); winner != nil {
 		winner.Cash -= a.HighBid
 		winner.Lots = append(winner.Lots, a.Lot)
+		winner.Count(StatPropertiesBought, 1)
+		winner.Count(StatAuctionsWon, 1)
+		c.Record(Entry{Type: LogAuctionWon, Player: winner.ID, Lot: a.Lot, Amount: a.HighBid})
+	} else {
+		c.Record(Entry{Type: LogAuctionUnsold, Player: c.Players[c.Current].ID, Lot: a.Lot})
 	}
 	c.PopPhase()
 	return nil

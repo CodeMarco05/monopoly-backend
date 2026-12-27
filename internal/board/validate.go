@@ -20,16 +20,7 @@ func (m Map) Validate() []string {
 	if len(m.Fields) > MaxFields || len(m.Connections) > MaxConnections {
 		return []string{"map is too large"}
 	}
-	s := m.Settings
-	if s.StartCash < 0 || s.StartBonus < 0 || s.Bail < 0 {
-		add("money settings must not be negative")
-	}
-	if s.PrisonTurns < 1 {
-		add("prison needs at least 1 turn")
-	}
-	if s.DiceCount < 1 || s.DiceCount > 10 || s.DiceSides < 2 || s.DiceSides > 100 {
-		add("dice must be 1 to 10 with 2 to 100 sides")
-	}
+	problems = append(problems, m.Settings.problems()...)
 
 	ids := map[string]bool{}
 	hasPrison, needsPrison := false, false
@@ -43,6 +34,9 @@ func (m Map) Validate() []string {
 
 		if len(f.Shape) < 3 || len(f.Shape) > MaxPoints {
 			add("field %q: shape needs 3 to %d points", f.ID, MaxPoints)
+		}
+		if len(f.Model) > 2000 {
+			add("field %q: model reference is too long", f.ID)
 		}
 		check, ok := types[f.Type]
 		if !ok {

@@ -18,6 +18,9 @@ type Field struct {
 	Type  string `json:"type"` // a registered field type
 	Name  string `json:"name"`
 	Color string `json:"color,omitempty"`
+	// Model refers to the 3D model of the field, for example a URL of a
+	// glTF file. The server only stores it.
+	Model string `json:"model,omitempty"`
 	// Shape is the outline as a polygon in map coordinates, so a field can
 	// have any form. The server only checks it, the UI draws it.
 	Shape []Point `json:"shape"`
@@ -38,38 +41,6 @@ type Connection struct {
 	To   string `json:"to"`
 	// Direction names the way at a crossing, like "left" or "harbor".
 	Direction string `json:"direction,omitempty"`
-}
-
-// Settings are the rules of a map. They are the recommended preset, which
-// a game can override when it is created. Keys missing in JSON keep the
-// value of DefaultSettings.
-type Settings struct {
-	StartCash         int  `json:"start_cash"`
-	StartBonus        int  `json:"start_bonus"` // paid for reaching the start field
-	BailAllowed       bool `json:"bail_allowed"`
-	Bail              int  `json:"bail"`
-	PrisonTurns       int  `json:"prison_turns"`
-	PrisonRent        bool `json:"prison_rent"`         // owners in prison still get rent
-	BuildWithoutGroup bool `json:"build_without_group"` // houses without owning the whole group
-	LoansEnabled      bool `json:"loans_enabled"`
-	DiceCount         int  `json:"dice_count"`
-	DiceSides         int  `json:"dice_sides"`
-	// Rules turns on optional rules by name, each with its own settings.
-	Rules map[string]json.RawMessage `json:"rules,omitempty"`
-}
-
-// DefaultSettings returns the settings of a new map.
-func DefaultSettings() Settings {
-	return Settings{
-		StartCash:   1500,
-		StartBonus:  200,
-		BailAllowed: true,
-		Bail:        50,
-		PrisonTurns: 3,
-		PrisonRent:  true,
-		DiceCount:   2,
-		DiceSides:   6,
-	}
 }
 
 // UnmarshalJSON decodes a map over the default settings.

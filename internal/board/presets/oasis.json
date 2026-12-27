@@ -1,0 +1,1219 @@
+{
+ "start": "caravan-camp",
+ "fields": [
+  {
+   "id": "caravan-camp",
+   "type": "plain",
+   "name": "Caravan Camp",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 70
+    },
+    {
+     "x": 0,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "sand-gate",
+   "type": "property",
+   "name": "Sand Gate",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 0,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "dunes",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "dune-road",
+   "type": "property",
+   "name": "Dune Road",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "dunes",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "palm-rest",
+   "type": "plain",
+   "name": "Palm Rest",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 0,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "spice-stall",
+   "type": "property",
+   "name": "Spice Stall",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 0,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "bazaar",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "silk-stall",
+   "type": "property",
+   "name": "Silk Stall",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 0,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "bazaar",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "lockup",
+   "type": "prison",
+   "name": "Lockup",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "clay-court",
+   "type": "property",
+   "name": "Clay Court",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "kilns",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "potter-lane",
+   "type": "property",
+   "name": "Potter Lane",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 20,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "kilns",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "north-fork",
+   "type": "plain",
+   "name": "North Fork",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "falcon-post",
+   "type": "property",
+   "name": "Falcon Post",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 200,
+    "rent": 20,
+    "group": "outpost",
+    "house_cost": 100,
+    "house_rents": [
+     80,
+     200,
+     440,
+     640,
+     840
+    ]
+   }
+  },
+  {
+   "id": "caravan-toll",
+   "type": "tax",
+   "name": "Caravan Toll",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 10
+    }
+   ],
+   "props": {
+    "amount": 100
+   }
+  },
+  {
+   "id": "police-raid",
+   "type": "go_to_prison",
+   "name": "Police Raid",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 60,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "scribe-street",
+   "type": "property",
+   "name": "Scribe Street",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 60,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 240,
+    "rent": 24,
+    "group": "library",
+    "house_cost": 150,
+    "house_rents": [
+     96,
+     240,
+     528,
+     768,
+     1008
+    ]
+   }
+  },
+  {
+   "id": "map-house",
+   "type": "property",
+   "name": "Map House",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 60,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 60,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 240,
+    "rent": 24,
+    "group": "library",
+    "house_cost": 150,
+    "house_rents": [
+     96,
+     240,
+     528,
+     768,
+     1008
+    ]
+   }
+  },
+  {
+   "id": "east-fork",
+   "type": "plain",
+   "name": "East Fork",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 60,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "amber-hall",
+   "type": "property",
+   "name": "Amber Hall",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 60,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 60,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 320,
+    "rent": 32,
+    "group": "palace",
+    "house_cost": 150,
+    "house_rents": [
+     128,
+     320,
+     704,
+     1024,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "ivory-hall",
+   "type": "property",
+   "name": "Ivory Hall",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 60,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 340,
+    "rent": 34,
+    "group": "palace",
+    "house_cost": 150,
+    "house_rents": [
+     136,
+     340,
+     748,
+     1088,
+     1428
+    ]
+   }
+  },
+  {
+   "id": "shaded-arch",
+   "type": "plain",
+   "name": "Shaded Arch",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 70
+    },
+    {
+     "x": 60,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "well-road",
+   "type": "property",
+   "name": "Well Road",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 70
+    },
+    {
+     "x": 50,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 180,
+    "rent": 18,
+    "group": "oasis",
+    "house_cost": 200,
+    "house_rents": [
+     72,
+     180,
+     396,
+     576,
+     756
+    ]
+   }
+  },
+  {
+   "id": "reed-bank",
+   "type": "property",
+   "name": "Reed Bank",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 180,
+    "rent": 18,
+    "group": "oasis",
+    "house_cost": 200,
+    "house_rents": [
+     72,
+     180,
+     396,
+     576,
+     756
+    ]
+   }
+  },
+  {
+   "id": "water-due",
+   "type": "tax",
+   "name": "Water Due",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 70
+    },
+    {
+     "x": 30,
+     "y": 70
+    }
+   ],
+   "props": {
+    "amount": 90
+   }
+  },
+  {
+   "id": "camel-yard",
+   "type": "plain",
+   "name": "Camel Yard",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 70
+    },
+    {
+     "x": 20,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "lotus-pool",
+   "type": "property",
+   "name": "Lotus Pool",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 70
+    },
+    {
+     "x": 10,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 200,
+    "rent": 20,
+    "group": "oasis",
+    "house_cost": 200,
+    "house_rents": [
+     80,
+     200,
+     440,
+     640,
+     840
+    ]
+   }
+  },
+  {
+   "id": "echo-canyon",
+   "type": "property",
+   "name": "Echo Canyon",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 20
+    },
+    {
+     "x": 30,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "canyon",
+    "house_cost": 200,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "red-narrows",
+   "type": "property",
+   "name": "Red Narrows",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 30,
+     "y": 20
+    },
+    {
+     "x": 40,
+     "y": 20
+    },
+    {
+     "x": 40,
+     "y": 30
+    },
+    {
+     "x": 30,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "canyon",
+    "house_cost": 200,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "heart-of-the-oasis",
+   "type": "plain",
+   "name": "Heart of the Oasis",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 30
+    },
+    {
+     "x": 40,
+     "y": 30
+    },
+    {
+     "x": 40,
+     "y": 40
+    },
+    {
+     "x": 30,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "hidden-spring",
+   "type": "property",
+   "name": "Hidden Spring",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 30,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 50
+    },
+    {
+     "x": 30,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 280,
+    "rent": 28,
+    "group": "canyon",
+    "house_cost": 200,
+    "house_rents": [
+     112,
+     280,
+     616,
+     896,
+     1176
+    ]
+   }
+  },
+  {
+   "id": "south-trail",
+   "type": "plain",
+   "name": "South Trail",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 50
+    },
+    {
+     "x": 40,
+     "y": 50
+    },
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 60
+    }
+   ]
+  },
+  {
+   "id": "sun-court",
+   "type": "property",
+   "name": "Sun Court",
+   "color": "#26a69a",
+   "shape": [
+    {
+     "x": 50,
+     "y": 30
+    },
+    {
+     "x": 60,
+     "y": 30
+    },
+    {
+     "x": 60,
+     "y": 40
+    },
+    {
+     "x": 50,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "temple",
+    "house_cost": 250,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "moon-court",
+   "type": "property",
+   "name": "Moon Court",
+   "color": "#26a69a",
+   "shape": [
+    {
+     "x": 40,
+     "y": 30
+    },
+    {
+     "x": 50,
+     "y": 30
+    },
+    {
+     "x": 50,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "temple",
+    "house_cost": 250,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "old-columns",
+   "type": "plain",
+   "name": "Old Columns",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 20,
+     "y": 30
+    },
+    {
+     "x": 30,
+     "y": 30
+    },
+    {
+     "x": 30,
+     "y": 40
+    },
+    {
+     "x": 20,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "star-court",
+   "type": "property",
+   "name": "Star Court",
+   "color": "#26a69a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 20,
+     "y": 30
+    },
+    {
+     "x": 20,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 320,
+    "rent": 32,
+    "group": "temple",
+    "house_cost": 250,
+    "house_rents": [
+     128,
+     320,
+     704,
+     1024,
+     1344
+    ]
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "caravan-camp",
+   "to": "sand-gate"
+  },
+  {
+   "from": "sand-gate",
+   "to": "dune-road"
+  },
+  {
+   "from": "dune-road",
+   "to": "palm-rest"
+  },
+  {
+   "from": "palm-rest",
+   "to": "spice-stall"
+  },
+  {
+   "from": "spice-stall",
+   "to": "silk-stall"
+  },
+  {
+   "from": "silk-stall",
+   "to": "lockup"
+  },
+  {
+   "from": "lockup",
+   "to": "clay-court"
+  },
+  {
+   "from": "clay-court",
+   "to": "potter-lane"
+  },
+  {
+   "from": "potter-lane",
+   "to": "north-fork"
+  },
+  {
+   "from": "north-fork",
+   "to": "falcon-post",
+   "direction": "east"
+  },
+  {
+   "from": "falcon-post",
+   "to": "caravan-toll"
+  },
+  {
+   "from": "caravan-toll",
+   "to": "police-raid"
+  },
+  {
+   "from": "police-raid",
+   "to": "scribe-street"
+  },
+  {
+   "from": "scribe-street",
+   "to": "map-house"
+  },
+  {
+   "from": "map-house",
+   "to": "east-fork"
+  },
+  {
+   "from": "east-fork",
+   "to": "amber-hall",
+   "direction": "south"
+  },
+  {
+   "from": "amber-hall",
+   "to": "ivory-hall"
+  },
+  {
+   "from": "ivory-hall",
+   "to": "shaded-arch"
+  },
+  {
+   "from": "shaded-arch",
+   "to": "well-road"
+  },
+  {
+   "from": "well-road",
+   "to": "reed-bank"
+  },
+  {
+   "from": "reed-bank",
+   "to": "water-due"
+  },
+  {
+   "from": "water-due",
+   "to": "camel-yard"
+  },
+  {
+   "from": "camel-yard",
+   "to": "lotus-pool"
+  },
+  {
+   "from": "lotus-pool",
+   "to": "caravan-camp"
+  },
+  {
+   "from": "north-fork",
+   "to": "echo-canyon",
+   "direction": "south"
+  },
+  {
+   "from": "east-fork",
+   "to": "sun-court",
+   "direction": "west"
+  },
+  {
+   "from": "echo-canyon",
+   "to": "red-narrows"
+  },
+  {
+   "from": "red-narrows",
+   "to": "heart-of-the-oasis"
+  },
+  {
+   "from": "heart-of-the-oasis",
+   "to": "hidden-spring",
+   "direction": "south"
+  },
+  {
+   "from": "heart-of-the-oasis",
+   "to": "old-columns",
+   "direction": "west"
+  },
+  {
+   "from": "hidden-spring",
+   "to": "south-trail"
+  },
+  {
+   "from": "south-trail",
+   "to": "water-due"
+  },
+  {
+   "from": "sun-court",
+   "to": "moon-court"
+  },
+  {
+   "from": "moon-court",
+   "to": "heart-of-the-oasis"
+  },
+  {
+   "from": "old-columns",
+   "to": "star-court"
+  },
+  {
+   "from": "star-court",
+   "to": "palm-rest"
+  }
+ ],
+ "settings": {
+  "start_cash": 1800,
+  "start_bonus": 250
+ }
+}

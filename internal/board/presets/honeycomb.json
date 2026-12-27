@@ -1,0 +1,1383 @@
+{
+ "start": "hive-gate",
+ "fields": [
+  {
+   "id": "hive-gate",
+   "type": "plain",
+   "name": "Hive Gate",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 6.06,
+     "y": 42.0
+    },
+    {
+     "x": 12.12,
+     "y": 45.5
+    },
+    {
+     "x": 12.12,
+     "y": 52.5
+    },
+    {
+     "x": 6.06,
+     "y": 56.0
+    },
+    {
+     "x": 0.0,
+     "y": 52.5
+    },
+    {
+     "x": 0.0,
+     "y": 45.5
+    }
+   ]
+  },
+  {
+   "id": "clover-field",
+   "type": "property",
+   "name": "Clover Field",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 12.12,
+     "y": 31.5
+    },
+    {
+     "x": 18.19,
+     "y": 35.0
+    },
+    {
+     "x": 18.19,
+     "y": 42.0
+    },
+    {
+     "x": 12.12,
+     "y": 45.5
+    },
+    {
+     "x": 6.06,
+     "y": 42.0
+    },
+    {
+     "x": 6.06,
+     "y": 35.0
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "clover",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "daisy-bank",
+   "type": "property",
+   "name": "Daisy Bank",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 18.19,
+     "y": 21.0
+    },
+    {
+     "x": 24.25,
+     "y": 24.5
+    },
+    {
+     "x": 24.25,
+     "y": 31.5
+    },
+    {
+     "x": 18.19,
+     "y": 35.0
+    },
+    {
+     "x": 12.12,
+     "y": 31.5
+    },
+    {
+     "x": 12.12,
+     "y": 24.5
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "clover",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "pollen-path",
+   "type": "property",
+   "name": "Pollen Path",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 24.25,
+     "y": 10.5
+    },
+    {
+     "x": 30.31,
+     "y": 14.0
+    },
+    {
+     "x": 30.31,
+     "y": 21.0
+    },
+    {
+     "x": 24.25,
+     "y": 24.5
+    },
+    {
+     "x": 18.19,
+     "y": 21.0
+    },
+    {
+     "x": 18.19,
+     "y": 14.0
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "pollen",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "beekeeper-fee",
+   "type": "tax",
+   "name": "Beekeeper Fee",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 30.31,
+     "y": 0.0
+    },
+    {
+     "x": 36.37,
+     "y": 3.5
+    },
+    {
+     "x": 36.37,
+     "y": 10.5
+    },
+    {
+     "x": 30.31,
+     "y": 14.0
+    },
+    {
+     "x": 24.25,
+     "y": 10.5
+    },
+    {
+     "x": 24.25,
+     "y": 3.5
+    }
+   ],
+   "props": {
+    "amount": 80
+   }
+  },
+  {
+   "id": "nectar-walk",
+   "type": "property",
+   "name": "Nectar Walk",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 42.44,
+     "y": 0.0
+    },
+    {
+     "x": 48.5,
+     "y": 3.5
+    },
+    {
+     "x": 48.5,
+     "y": 10.5
+    },
+    {
+     "x": 42.44,
+     "y": 14.0
+    },
+    {
+     "x": 36.37,
+     "y": 10.5
+    },
+    {
+     "x": 36.37,
+     "y": 3.5
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "pollen",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "lockup",
+   "type": "prison",
+   "name": "Lockup",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 54.56,
+     "y": 0.0
+    },
+    {
+     "x": 60.62,
+     "y": 3.5
+    },
+    {
+     "x": 60.62,
+     "y": 10.5
+    },
+    {
+     "x": 54.56,
+     "y": 14.0
+    },
+    {
+     "x": 48.5,
+     "y": 10.5
+    },
+    {
+     "x": 48.5,
+     "y": 3.5
+    }
+   ]
+  },
+  {
+   "id": "stamen-street",
+   "type": "property",
+   "name": "Stamen Street",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 66.68,
+     "y": 0.0
+    },
+    {
+     "x": 72.75,
+     "y": 3.5
+    },
+    {
+     "x": 72.75,
+     "y": 10.5
+    },
+    {
+     "x": 66.68,
+     "y": 14.0
+    },
+    {
+     "x": 60.62,
+     "y": 10.5
+    },
+    {
+     "x": 60.62,
+     "y": 3.5
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "pollen",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "dew-pond",
+   "type": "plain",
+   "name": "Dew Pond",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 78.81,
+     "y": 0.0
+    },
+    {
+     "x": 84.87,
+     "y": 3.5
+    },
+    {
+     "x": 84.87,
+     "y": 10.5
+    },
+    {
+     "x": 78.81,
+     "y": 14.0
+    },
+    {
+     "x": 72.75,
+     "y": 10.5
+    },
+    {
+     "x": 72.75,
+     "y": 3.5
+    }
+   ]
+  },
+  {
+   "id": "wax-works",
+   "type": "property",
+   "name": "Wax Works",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 84.87,
+     "y": 10.5
+    },
+    {
+     "x": 90.93,
+     "y": 14.0
+    },
+    {
+     "x": 90.93,
+     "y": 21.0
+    },
+    {
+     "x": 84.87,
+     "y": 24.5
+    },
+    {
+     "x": 78.81,
+     "y": 21.0
+    },
+    {
+     "x": 78.81,
+     "y": 14.0
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "wax",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "candle-row",
+   "type": "property",
+   "name": "Candle Row",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 90.93,
+     "y": 21.0
+    },
+    {
+     "x": 96.99,
+     "y": 24.5
+    },
+    {
+     "x": 96.99,
+     "y": 31.5
+    },
+    {
+     "x": 90.93,
+     "y": 35.0
+    },
+    {
+     "x": 84.87,
+     "y": 31.5
+    },
+    {
+     "x": 84.87,
+     "y": 24.5
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "wax",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "sunflower-patch",
+   "type": "plain",
+   "name": "Sunflower Patch",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 96.99,
+     "y": 31.5
+    },
+    {
+     "x": 103.06,
+     "y": 35.0
+    },
+    {
+     "x": 103.06,
+     "y": 42.0
+    },
+    {
+     "x": 96.99,
+     "y": 45.5
+    },
+    {
+     "x": 90.93,
+     "y": 42.0
+    },
+    {
+     "x": 90.93,
+     "y": 35.0
+    }
+   ]
+  },
+  {
+   "id": "chandler-court",
+   "type": "property",
+   "name": "Chandler Court",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 103.06,
+     "y": 42.0
+    },
+    {
+     "x": 109.12,
+     "y": 45.5
+    },
+    {
+     "x": 109.12,
+     "y": 52.5
+    },
+    {
+     "x": 103.06,
+     "y": 56.0
+    },
+    {
+     "x": 96.99,
+     "y": 52.5
+    },
+    {
+     "x": 96.99,
+     "y": 45.5
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "wax",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "plum-grove",
+   "type": "property",
+   "name": "Plum Grove",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 96.99,
+     "y": 52.5
+    },
+    {
+     "x": 103.06,
+     "y": 56.0
+    },
+    {
+     "x": 103.06,
+     "y": 63.0
+    },
+    {
+     "x": 96.99,
+     "y": 66.5
+    },
+    {
+     "x": 90.93,
+     "y": 63.0
+    },
+    {
+     "x": 90.93,
+     "y": 56.0
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "orchard",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "pear-alley",
+   "type": "property",
+   "name": "Pear Alley",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 90.93,
+     "y": 63.0
+    },
+    {
+     "x": 96.99,
+     "y": 66.5
+    },
+    {
+     "x": 96.99,
+     "y": 73.5
+    },
+    {
+     "x": 90.93,
+     "y": 77.0
+    },
+    {
+     "x": 84.87,
+     "y": 73.5
+    },
+    {
+     "x": 84.87,
+     "y": 66.5
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "orchard",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "police-raid",
+   "type": "go_to_prison",
+   "name": "Police Raid",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 84.87,
+     "y": 73.5
+    },
+    {
+     "x": 90.93,
+     "y": 77.0
+    },
+    {
+     "x": 90.93,
+     "y": 84.0
+    },
+    {
+     "x": 84.87,
+     "y": 87.5
+    },
+    {
+     "x": 78.81,
+     "y": 84.0
+    },
+    {
+     "x": 78.81,
+     "y": 77.0
+    }
+   ]
+  },
+  {
+   "id": "quince-close",
+   "type": "property",
+   "name": "Quince Close",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 78.81,
+     "y": 84.0
+    },
+    {
+     "x": 84.87,
+     "y": 87.5
+    },
+    {
+     "x": 84.87,
+     "y": 94.5
+    },
+    {
+     "x": 78.81,
+     "y": 98.0
+    },
+    {
+     "x": 72.75,
+     "y": 94.5
+    },
+    {
+     "x": 72.75,
+     "y": 87.5
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "orchard",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "bumble-rest",
+   "type": "plain",
+   "name": "Bumble Rest",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 66.68,
+     "y": 84.0
+    },
+    {
+     "x": 72.75,
+     "y": 87.5
+    },
+    {
+     "x": 72.75,
+     "y": 94.5
+    },
+    {
+     "x": 66.68,
+     "y": 98.0
+    },
+    {
+     "x": 60.62,
+     "y": 94.5
+    },
+    {
+     "x": 60.62,
+     "y": 87.5
+    }
+   ]
+  },
+  {
+   "id": "lavender-rise",
+   "type": "property",
+   "name": "Lavender Rise",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 54.56,
+     "y": 84.0
+    },
+    {
+     "x": 60.62,
+     "y": 87.5
+    },
+    {
+     "x": 60.62,
+     "y": 94.5
+    },
+    {
+     "x": 54.56,
+     "y": 98.0
+    },
+    {
+     "x": 48.5,
+     "y": 94.5
+    },
+    {
+     "x": 48.5,
+     "y": 87.5
+    }
+   ],
+   "props": {
+    "price": 270,
+    "rent": 27,
+    "group": "meadow",
+    "house_cost": 150,
+    "house_rents": [
+     108,
+     270,
+     594,
+     864,
+     1134
+    ]
+   }
+  },
+  {
+   "id": "old-oak",
+   "type": "plain",
+   "name": "Old Oak",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 42.44,
+     "y": 84.0
+    },
+    {
+     "x": 48.5,
+     "y": 87.5
+    },
+    {
+     "x": 48.5,
+     "y": 94.5
+    },
+    {
+     "x": 42.44,
+     "y": 98.0
+    },
+    {
+     "x": 36.37,
+     "y": 94.5
+    },
+    {
+     "x": 36.37,
+     "y": 87.5
+    }
+   ]
+  },
+  {
+   "id": "thyme-terrace",
+   "type": "property",
+   "name": "Thyme Terrace",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 30.31,
+     "y": 84.0
+    },
+    {
+     "x": 36.37,
+     "y": 87.5
+    },
+    {
+     "x": 36.37,
+     "y": 94.5
+    },
+    {
+     "x": 30.31,
+     "y": 98.0
+    },
+    {
+     "x": 24.25,
+     "y": 94.5
+    },
+    {
+     "x": 24.25,
+     "y": 87.5
+    }
+   ],
+   "props": {
+    "price": 270,
+    "rent": 27,
+    "group": "meadow",
+    "house_cost": 150,
+    "house_rents": [
+     108,
+     270,
+     594,
+     864,
+     1134
+    ]
+   }
+  },
+  {
+   "id": "sage-gardens",
+   "type": "property",
+   "name": "Sage Gardens",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 24.25,
+     "y": 73.5
+    },
+    {
+     "x": 30.31,
+     "y": 77.0
+    },
+    {
+     "x": 30.31,
+     "y": 84.0
+    },
+    {
+     "x": 24.25,
+     "y": 87.5
+    },
+    {
+     "x": 18.19,
+     "y": 84.0
+    },
+    {
+     "x": 18.19,
+     "y": 77.0
+    }
+   ],
+   "props": {
+    "price": 270,
+    "rent": 27,
+    "group": "meadow",
+    "house_cost": 150,
+    "house_rents": [
+     108,
+     270,
+     594,
+     864,
+     1134
+    ]
+   }
+  },
+  {
+   "id": "honey-tax",
+   "type": "tax",
+   "name": "Honey Tax",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 18.19,
+     "y": 63.0
+    },
+    {
+     "x": 24.25,
+     "y": 66.5
+    },
+    {
+     "x": 24.25,
+     "y": 73.5
+    },
+    {
+     "x": 18.19,
+     "y": 77.0
+    },
+    {
+     "x": 12.12,
+     "y": 73.5
+    },
+    {
+     "x": 12.12,
+     "y": 66.5
+    }
+   ],
+   "props": {
+    "amount": 120
+   }
+  },
+  {
+   "id": "amber-street",
+   "type": "property",
+   "name": "Amber Street",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 12.12,
+     "y": 52.5
+    },
+    {
+     "x": 18.19,
+     "y": 56.0
+    },
+    {
+     "x": 18.19,
+     "y": 63.0
+    },
+    {
+     "x": 12.12,
+     "y": 66.5
+    },
+    {
+     "x": 6.06,
+     "y": 63.0
+    },
+    {
+     "x": 6.06,
+     "y": 56.0
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "amber",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "smoke-house",
+   "type": "plain",
+   "name": "Smoke House",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 18.19,
+     "y": 42.0
+    },
+    {
+     "x": 24.25,
+     "y": 45.5
+    },
+    {
+     "x": 24.25,
+     "y": 52.5
+    },
+    {
+     "x": 18.19,
+     "y": 56.0
+    },
+    {
+     "x": 12.12,
+     "y": 52.5
+    },
+    {
+     "x": 12.12,
+     "y": 45.5
+    }
+   ]
+  },
+  {
+   "id": "honey-lane",
+   "type": "property",
+   "name": "Honey Lane",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 30.31,
+     "y": 42.0
+    },
+    {
+     "x": 36.37,
+     "y": 45.5
+    },
+    {
+     "x": 36.37,
+     "y": 52.5
+    },
+    {
+     "x": 30.31,
+     "y": 56.0
+    },
+    {
+     "x": 24.25,
+     "y": 52.5
+    },
+    {
+     "x": 24.25,
+     "y": 45.5
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "amber",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "comb-center",
+   "type": "plain",
+   "name": "Comb Center",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 42.44,
+     "y": 42.0
+    },
+    {
+     "x": 48.5,
+     "y": 45.5
+    },
+    {
+     "x": 48.5,
+     "y": 52.5
+    },
+    {
+     "x": 42.44,
+     "y": 56.0
+    },
+    {
+     "x": 36.37,
+     "y": 52.5
+    },
+    {
+     "x": 36.37,
+     "y": 45.5
+    }
+   ]
+  },
+  {
+   "id": "mead-hall",
+   "type": "property",
+   "name": "Mead Hall",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 54.56,
+     "y": 42.0
+    },
+    {
+     "x": 60.62,
+     "y": 45.5
+    },
+    {
+     "x": 60.62,
+     "y": 52.5
+    },
+    {
+     "x": 54.56,
+     "y": 56.0
+    },
+    {
+     "x": 48.5,
+     "y": 52.5
+    },
+    {
+     "x": 48.5,
+     "y": 45.5
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "amber",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "drone-heights",
+   "type": "property",
+   "name": "Drone Heights",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 66.68,
+     "y": 42.0
+    },
+    {
+     "x": 72.75,
+     "y": 45.5
+    },
+    {
+     "x": 72.75,
+     "y": 52.5
+    },
+    {
+     "x": 66.68,
+     "y": 56.0
+    },
+    {
+     "x": 60.62,
+     "y": 52.5
+    },
+    {
+     "x": 60.62,
+     "y": 45.5
+    }
+   ],
+   "props": {
+    "price": 360,
+    "rent": 36,
+    "group": "royal",
+    "house_cost": 200,
+    "house_rents": [
+     144,
+     360,
+     792,
+     1152,
+     1512
+    ]
+   }
+  },
+  {
+   "id": "far-blossom",
+   "type": "plain",
+   "name": "Far Blossom",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 78.81,
+     "y": 42.0
+    },
+    {
+     "x": 84.87,
+     "y": 45.5
+    },
+    {
+     "x": 84.87,
+     "y": 52.5
+    },
+    {
+     "x": 78.81,
+     "y": 56.0
+    },
+    {
+     "x": 72.75,
+     "y": 52.5
+    },
+    {
+     "x": 72.75,
+     "y": 45.5
+    }
+   ]
+  },
+  {
+   "id": "queen's-chamber",
+   "type": "property",
+   "name": "Queen's Chamber",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 90.93,
+     "y": 42.0
+    },
+    {
+     "x": 96.99,
+     "y": 45.5
+    },
+    {
+     "x": 96.99,
+     "y": 52.5
+    },
+    {
+     "x": 90.93,
+     "y": 56.0
+    },
+    {
+     "x": 84.87,
+     "y": 52.5
+    },
+    {
+     "x": 84.87,
+     "y": 45.5
+    }
+   ],
+   "props": {
+    "price": 360,
+    "rent": 36,
+    "group": "royal",
+    "house_cost": 200,
+    "house_rents": [
+     144,
+     360,
+     792,
+     1152,
+     1512
+    ]
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "hive-gate",
+   "to": "clover-field",
+   "direction": "north"
+  },
+  {
+   "from": "clover-field",
+   "to": "daisy-bank"
+  },
+  {
+   "from": "daisy-bank",
+   "to": "pollen-path"
+  },
+  {
+   "from": "pollen-path",
+   "to": "beekeeper-fee"
+  },
+  {
+   "from": "beekeeper-fee",
+   "to": "nectar-walk"
+  },
+  {
+   "from": "nectar-walk",
+   "to": "lockup"
+  },
+  {
+   "from": "lockup",
+   "to": "stamen-street"
+  },
+  {
+   "from": "stamen-street",
+   "to": "dew-pond"
+  },
+  {
+   "from": "dew-pond",
+   "to": "wax-works"
+  },
+  {
+   "from": "wax-works",
+   "to": "candle-row"
+  },
+  {
+   "from": "candle-row",
+   "to": "sunflower-patch"
+  },
+  {
+   "from": "sunflower-patch",
+   "to": "chandler-court"
+  },
+  {
+   "from": "chandler-court",
+   "to": "plum-grove"
+  },
+  {
+   "from": "plum-grove",
+   "to": "pear-alley"
+  },
+  {
+   "from": "pear-alley",
+   "to": "police-raid"
+  },
+  {
+   "from": "police-raid",
+   "to": "quince-close"
+  },
+  {
+   "from": "quince-close",
+   "to": "bumble-rest"
+  },
+  {
+   "from": "bumble-rest",
+   "to": "lavender-rise"
+  },
+  {
+   "from": "lavender-rise",
+   "to": "old-oak"
+  },
+  {
+   "from": "old-oak",
+   "to": "thyme-terrace"
+  },
+  {
+   "from": "thyme-terrace",
+   "to": "sage-gardens"
+  },
+  {
+   "from": "sage-gardens",
+   "to": "honey-tax"
+  },
+  {
+   "from": "honey-tax",
+   "to": "amber-street"
+  },
+  {
+   "from": "amber-street",
+   "to": "hive-gate"
+  },
+  {
+   "from": "hive-gate",
+   "to": "smoke-house",
+   "direction": "east"
+  },
+  {
+   "from": "smoke-house",
+   "to": "honey-lane"
+  },
+  {
+   "from": "honey-lane",
+   "to": "comb-center"
+  },
+  {
+   "from": "comb-center",
+   "to": "mead-hall"
+  },
+  {
+   "from": "mead-hall",
+   "to": "drone-heights"
+  },
+  {
+   "from": "drone-heights",
+   "to": "far-blossom"
+  },
+  {
+   "from": "far-blossom",
+   "to": "queen's-chamber"
+  },
+  {
+   "from": "queen's-chamber",
+   "to": "chandler-court"
+  }
+ ],
+ "settings": {}
+}

@@ -16,6 +16,8 @@ func TestLoanQuote(t *testing.T) {
 	}{
 		{"amount=1000&rounds=3", http.StatusOK},
 		{"amount=1&rounds=100", http.StatusOK},
+		{"amount=100&rounds=2&base_percent=0&per_round_percent=3", http.StatusOK},
+		{"amount=100&rounds=2&base_percent=101", http.StatusBadRequest},
 		{"amount=0&rounds=3", http.StatusBadRequest},
 		{"amount=100&rounds=101", http.StatusBadRequest},
 		{"amount=x&rounds=3", http.StatusBadRequest},

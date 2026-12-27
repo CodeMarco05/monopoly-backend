@@ -1,6 +1,7 @@
 package service
 
 import (
+	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -16,27 +17,38 @@ import (
 	"github.com/CodeMarco05/monopoly-backend/internal/board"
 	"github.com/CodeMarco05/monopoly-backend/internal/domain"
 	"github.com/CodeMarco05/monopoly-backend/internal/engine"
+	"github.com/CodeMarco05/monopoly-backend/internal/loan"
 )
 
 // Errors returned by Games. Check them with errors.Is.
 var (
-	ErrNotFound         = errors.New("not found")
-	ErrInvalidInput     = errors.New("invalid input")
-	ErrWrongPassword    = errors.New("wrong password")
-	ErrGameFull         = errors.New("game is full")
-	ErrWrongStatus      = errors.New("not possible in the current game status")
-	ErrForbidden        = errors.New("not allowed")
-	ErrNotEnoughPlayers = errors.New("not enough players")
-	ErrVersionConflict  = errors.New("game state has changed")
+	ErrNotFound        = errors.New("not found")
+	ErrInvalidInput    = errors.New("invalid input")
+	ErrWrongPassword   = errors.New("wrong password")
+	ErrGameFull        = errors.New("game is full")
+	ErrWrongStatus     = errors.New("not possible in the current game status")
+	ErrForbidden       = errors.New("not allowed")
+	ErrVersionConflict = errors.New("game state has changed")
 )
 
-const minPlayers = 2
+// minPlayerLimit is the smallest player limit a game can have. It can be
+// started with fewer players, even by the owner alone.
+const minPlayerLimit = 2
 
 // Games manages games, their players and their saved states.
 type Games struct {
 	db     *sql.DB
 	q      *sqlc.Queries
 	engine *engine.Engine
+	// OnChange is called after a game was changed. It is optional.
+	OnChange func(gameID uuid.UUID)
+}
+
+func (s *Games) changed(gameID uuid.UUID, err error) error {
+	if err == nil && s.OnChange != nil {
+		s.OnChange(gameID)
+	}
+	return err
 }
 
 // NewGames returns a game service backed by db.
@@ -61,8 +73,8 @@ func (s *Games) Create(ctx context.Context, ownerID uuid.UUID, in NewGame) (doma
 	if name == "" {
 		return domain.Game{}, fmt.Errorf("%w: name is required", ErrInvalidInput)
 	}
-	if in.MaxPlayers != 0 && in.MaxPlayers < minPlayers {
-		return domain.Game{}, fmt.Errorf("%w: player limit must be 0 or at least %d", ErrInvalidInput, minPlayers)
+	if in.MaxPlayers != 0 && in.MaxPlayers < minPlayerLimit {
+		return domain.Game{}, fmt.Errorf("%w: player limit must be 0 or at least %d", ErrInvalidInput, minPlayerLimit)
 	}
 
 	var hash sql.NullString
@@ -88,7 +100,9 @@ func (s *Games) Create(ctx context.Context, ownerID uuid.UUID, in NewGame) (doma
 			return err
 		}
 		if len(in.Settings) > 0 {
-			if err := json.Unmarshal(in.Settings, &def.Settings); err != nil {
+			decoder := json.NewDecoder(bytes.NewReader(in.Settings))
+			decoder.DisallowUnknownFields() // catch typos
+			if err := decoder.Decode(&def.Settings); err != nil {
 				return fmt.Errorf("%w: settings: %v", ErrInvalidInput, err)
 			}
 		}
@@ -107,6 +121,7 @@ func (s *Games) Create(ctx context.Context, ownerID uuid.UUID, in NewGame) (doma
 			MaxPlayers:   sql.NullInt64{Int64: int64(in.MaxPlayers), Valid: in.MaxPlayers != 0},
 			MapID:        uuid.NullUUID{UUID: m.ID, Valid: true},
 			Board:        string(snapshot),
+			JoinCode:     newJoinCode(),
 		})
 		if err != nil {
 			return err
@@ -152,8 +167,13 @@ func (s *Games) Join(ctx context.Context, gameID, userID uuid.UUID, password str
 		bcrypt.CompareHashAndPassword([]byte(game.PasswordHash.String), []byte(password)) != nil {
 		return ErrWrongPassword
 	}
+	return s.addPlayer(ctx, gameID, userID)
+}
 
-	return s.inTx(ctx, func(q *sqlc.Queries) error {
+// addPlayer adds the user to a waiting game that has room. It does nothing
+// for a user who is already a player.
+func (s *Games) addPlayer(ctx context.Context, gameID, userID uuid.UUID) error {
+	return s.changed(gameID, s.inTx(ctx, func(q *sqlc.Queries) error {
 		game, err := getGame(ctx, q, gameID)
 		if err != nil {
 			return err
@@ -170,14 +190,14 @@ func (s *Games) Join(ctx context.Context, gameID, userID uuid.UUID, password str
 		case game.MaxPlayers.Valid && int64(len(players)) >= game.MaxPlayers.Int64:
 			return ErrGameFull
 		}
-		return q.AddPlayer(ctx, sqlc.AddPlayerParams{GameID: gameID, UserID: userID, Seat: int64(len(players)) + 1})
-	})
+		return q.AddPlayer(ctx, sqlc.AddPlayerParams{GameID: gameID, UserID: userID, Seat: nextSeat(players)})
+	}))
 }
 
 // Start begins a waiting game and saves its initial state as version 1.
 // Only the owner can start it.
 func (s *Games) Start(ctx context.Context, gameID, userID uuid.UUID) error {
-	return s.inTx(ctx, func(q *sqlc.Queries) error {
+	return s.changed(gameID, s.inTx(ctx, func(q *sqlc.Queries) error {
 		game, err := getGame(ctx, q, gameID)
 		if err != nil {
 			return err
@@ -192,21 +212,25 @@ func (s *Games) Start(ctx context.Context, gameID, userID uuid.UUID) error {
 		if err != nil {
 			return err
 		}
-		if len(players) < minPlayers {
-			return ErrNotEnoughPlayers
-		}
 		if err := q.StartGame(ctx, gameID); err != nil {
 			return err
 		}
 		ids := make([]uuid.UUID, len(players))
 		for i, p := range players {
 			ids[i] = p.UserID
+			if _, err := q.AddUserStats(ctx, sqlc.AddUserStatsParams{UserID: p.UserID, GamesStarted: 1}); err != nil {
+				return err
+			}
 		}
 		m, err := decodeMap(game.Board)
 		if err != nil {
 			return err
 		}
-		initial, err := json.Marshal(engine.NewState(m, ids))
+		first, err := s.engine.NewState(m, ids)
+		if err != nil {
+			return err
+		}
+		initial, err := json.Marshal(first)
 		if err != nil {
 			return err
 		}
@@ -214,7 +238,7 @@ func (s *Games) Start(ctx context.Context, gameID, userID uuid.UUID) error {
 			GameID: gameID, Version: 1, ActorID: userID, Action: "start", State: string(initial),
 		})
 		return err
-	})
+	}))
 }
 
 // Move is an action a player wants to take.
@@ -244,6 +268,9 @@ func (s *Games) Act(ctx context.Context, gameID, userID uuid.UUID, m Move) (doma
 		if err != nil {
 			return err
 		}
+		if err := recordStats(ctx, q, state, next); err != nil {
+			return err
+		}
 		raw, err := json.Marshal(next)
 		if err != nil {
 			return err
@@ -256,19 +283,143 @@ func (s *Games) Act(ctx context.Context, gameID, userID uuid.UUID, m Move) (doma
 	if err != nil {
 		return domain.State{}, err
 	}
-	return toState(saved), nil
+	return toState(saved), s.changed(gameID, nil)
 }
 
-// Options returns the actions the player can take in a running game.
-func (s *Games) Options(ctx context.Context, gameID, userID uuid.UUID) ([]engine.Option, error) {
+// Options returns the actions the player can take in a running game, and
+// the state version they belong to.
+func (s *Games) Options(ctx context.Context, gameID, userID uuid.UUID) (int64, []engine.Option, error) {
 	if err := requireRunningPlayer(ctx, s.q, gameID, userID); err != nil {
+		return 0, nil, err
+	}
+	m, row, state, err := load(ctx, s.q, gameID)
+	if err != nil {
+		return 0, nil, err
+	}
+	return row.Version, s.engine.Options(m, state, userID), nil
+}
+
+// Get returns a game with its players.
+func (s *Games) Get(ctx context.Context, gameID, userID uuid.UUID) (domain.GameDetail, error) {
+	game, err := s.viewableGame(ctx, gameID, userID)
+	if err != nil {
+		return domain.GameDetail{}, err
+	}
+	rows, err := s.q.ListPlayerProfiles(ctx, gameID)
+	if err != nil {
+		return domain.GameDetail{}, err
+	}
+	detail := domain.GameDetail{Game: toGame(game), Players: make([]domain.Player, len(rows))}
+	for i, r := range rows {
+		detail.Players[i] = domain.Player{ID: r.ID, Username: r.Username, DisplayName: r.DisplayName, Seat: r.Seat}
+		if r.ID == userID {
+			detail.JoinCode = game.JoinCode.String
+		}
+	}
+	return detail, nil
+}
+
+// StatesAfter returns the states newer than a version, oldest first. With
+// a negative version it returns only the latest one.
+func (s *Games) StatesAfter(ctx context.Context, gameID, userID uuid.UUID, version int64) ([]domain.State, error) {
+	if _, err := s.viewableGame(ctx, gameID, userID); err != nil {
 		return nil, err
 	}
-	m, _, state, err := load(ctx, s.q, gameID)
+	if version < 0 {
+		row, err := s.q.GetLatestState(ctx, gameID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		if err != nil {
+			return nil, err
+		}
+		return []domain.State{toState(row)}, nil
+	}
+	rows, err := s.q.ListStatesAfter(ctx, sqlc.ListStatesAfterParams{GameID: gameID, Version: version})
 	if err != nil {
 		return nil, err
 	}
-	return s.engine.Options(m, state, userID), nil
+	states := make([]domain.State, len(rows))
+	for i, row := range rows {
+		states[i] = toState(row)
+	}
+	return states, nil
+}
+
+// recordStats adds what the players did between two states to their
+// totals.
+func recordStats(ctx context.Context, q *sqlc.Queries, before, after engine.State) error {
+	for _, p := range after.Players {
+		old := before.Player(p.ID)
+		changed := false
+		delta := func(stat string) int64 {
+			n := p.Stats[stat]
+			if old != nil {
+				n -= old.Stats[stat]
+			}
+			changed = changed || n != 0
+			return int64(n)
+		}
+		params := sqlc.AddUserStatsParams{
+			UserID:           p.ID,
+			DiceRolls:        delta(engine.StatDiceRolls),
+			StartsPassed:     delta(engine.StatStartsPassed),
+			PropertiesBought: delta(engine.StatPropertiesBought),
+			AuctionsWon:      delta(engine.StatAuctionsWon),
+			HousesBuilt:      delta(engine.StatHousesBuilt),
+			RentPaid:         delta(engine.StatRentPaid),
+			RentCollected:    delta(engine.StatRentCollected),
+			TaxesPaid:        delta(engine.StatTaxesPaid),
+			PrisonVisits:     delta(engine.StatPrisonVisits),
+		}
+		if !changed {
+			continue
+		}
+		if _, err := q.AddUserStats(ctx, params); err != nil {
+			return fmt.Errorf("record stats: %w", err)
+		}
+	}
+	return nil
+}
+
+// Field returns the current values of one field of a game.
+func (s *Games) Field(ctx context.Context, gameID, userID uuid.UUID, fieldID string) (engine.FieldInfo, error) {
+	var none engine.FieldInfo
+	game, err := s.viewableGame(ctx, gameID, userID)
+	if err != nil {
+		return none, err
+	}
+	m, err := decodeMap(game.Board)
+	if err != nil {
+		return none, err
+	}
+	state := engine.NewState(m, nil) // before the start
+	if game.Status != string(domain.StatusWaiting) {
+		if _, _, state, err = load(ctx, s.q, gameID); err != nil {
+			return none, err
+		}
+	}
+	info, ok, err := s.engine.Describe(m, state, fieldID)
+	if err == nil && !ok {
+		err = ErrNotFound
+	}
+	return info, err
+}
+
+// LoanQuote says what a loan would cost the user in a running game.
+func (s *Games) LoanQuote(ctx context.Context, gameID, userID uuid.UUID, amount, rounds int) (loan.Quote, error) {
+	if err := requireRunningPlayer(ctx, s.q, gameID, userID); err != nil {
+		return loan.Quote{}, err
+	}
+	m, _, state, err := load(ctx, s.q, gameID)
+	if err != nil {
+		return loan.Quote{}, err
+	}
+	quote, err := s.engine.LoanQuote(m, state, userID, amount, rounds)
+	if errors.Is(err, loan.ErrInvalid) {
+		err = fmt.Errorf("%w: %v", ErrInvalidInput, err)
+	}
+	return quote, err
 }
 
 // Board returns the map a game is played on, for drawing it. Private
@@ -343,7 +494,7 @@ func (s *Games) Replay(ctx context.Context, gameID, userID uuid.UUID) ([]domain.
 
 // Finish ends a running game and updates the stats of all its players.
 func (s *Games) Finish(ctx context.Context, gameID, winnerID uuid.UUID) error {
-	return s.inTx(ctx, func(q *sqlc.Queries) error {
+	return s.changed(gameID, s.inTx(ctx, func(q *sqlc.Queries) error {
 		if err := requireRunningPlayer(ctx, q, gameID, winnerID); err != nil {
 			return err
 		}
@@ -368,7 +519,22 @@ func (s *Games) Finish(ctx context.Context, gameID, winnerID uuid.UUID) error {
 			}
 		}
 		return nil
-	})
+	}))
+}
+
+// Delete removes a game in any status, with its players and states. Only
+// the owner can do that. The players keep their stats.
+func (s *Games) Delete(ctx context.Context, gameID, userID uuid.UUID) error {
+	return s.changed(gameID, s.inTx(ctx, func(q *sqlc.Queries) error {
+		game, err := getGame(ctx, q, gameID)
+		if err != nil {
+			return err
+		}
+		if game.OwnerID != userID {
+			return ErrForbidden
+		}
+		return q.DeleteGame(ctx, gameID)
+	}))
 }
 
 // viewableGame returns a game if the user may watch it: anyone for public
@@ -432,6 +598,14 @@ func requireRunningPlayer(ctx context.Context, q *sqlc.Queries, gameID, userID u
 	return nil
 }
 
+// nextSeat is the seat after the last one. players are in seat order.
+func nextSeat(players []sqlc.GamePlayer) int64 {
+	if len(players) == 0 {
+		return 1
+	}
+	return players[len(players)-1].Seat + 1
+}
+
 func isPlayer(players []sqlc.GamePlayer, userID uuid.UUID) bool {
 	return slices.ContainsFunc(players, func(p sqlc.GamePlayer) bool { return p.UserID == userID })
 }
@@ -441,7 +615,12 @@ func toGame(g sqlc.Game) domain.Game {
 	if g.MapID.Valid {
 		mapID = &g.MapID.UUID
 	}
+	var winnerID *uuid.UUID
+	if g.WinnerID.Valid {
+		winnerID = &g.WinnerID.UUID
+	}
 	return domain.Game{
+		WinnerID:   winnerID,
 		MapID:      mapID,
 		ID:         g.ID,
 		Name:       g.Name,

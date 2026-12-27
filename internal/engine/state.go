@@ -18,9 +18,13 @@ type State struct {
 	Players []Player `json:"players"` // in seat order
 	// Phases is a stack. The last one is active. An interruption like an
 	// auction is pushed on top and popped when it is over.
-	Phases   []Phase `json:"phases"`
-	Rolled   bool    `json:"rolled"`    // the current player has rolled
-	LastRoll []int   `json:"last_roll"` // the dice of the latest roll
+	Phases []Phase `json:"phases"`
+	// Log lists what happened in the latest move, in order.
+	Log []Entry `json:"log"`
+	// Standings is the ranking after the latest move, best first.
+	Standings []Standing `json:"standings"`
+	Rolled    bool       `json:"rolled"`    // the current player has rolled
+	LastRoll  []int      `json:"last_roll"` // the dice of the latest roll
 	// Data holds what modules need to remember, by key. See Load and Store.
 	Data map[string]json.RawMessage `json:"data"`
 }
@@ -38,6 +42,11 @@ type Player struct {
 	Position string    `json:"position"` // field ID
 	Lots     []string  `json:"lots"`     // field IDs
 	Statuses []Status  `json:"statuses"`
+	// Stats counts what the player did in this game. See Count.
+	Stats map[string]int `json:"stats"`
+	// Cooldowns says how many of their own turns the player still has to
+	// end before something can be used again. See Cooldown.
+	Cooldowns map[string]int `json:"cooldowns"`
 }
 
 // Status is a condition a player is in, like being in prison, together
@@ -55,10 +64,10 @@ func NewState(m board.Map, ids []uuid.UUID) State {
 	for i, id := range ids {
 		players[i] = Player{
 			ID: id, Cash: m.Settings.StartCash, Position: m.Start,
-			Lots: []string{}, Statuses: []Status{},
+			Lots: []string{}, Statuses: []Status{}, Stats: map[string]int{}, Cooldowns: map[string]int{},
 		}
 	}
-	return State{Turn: 1, Players: players, Phases: []Phase{{Name: PhaseTurn}}, LastRoll: []int{}, Data: map[string]json.RawMessage{}}
+	return State{Turn: 1, Players: players, Phases: []Phase{{Name: PhaseTurn}}, LastRoll: []int{}, Log: []Entry{}, Data: map[string]json.RawMessage{}}
 }
 
 // Phase returns the active phase.
@@ -155,4 +164,25 @@ func (p *Player) SetStatus(name string, turn int, data any) error {
 // RemoveStatus removes the status with this name, if present.
 func (p *Player) RemoveStatus(name string) {
 	p.Statuses = slices.DeleteFunc(p.Statuses, func(s Status) bool { return s.Name == name })
+}
+
+// Cooldown blocks something for the rest of this turn and the player's next
+// turns.
+func (p *Player) Cooldown(name string, turns int) {
+	if turns <= 0 {
+		return
+	}
+	if p.Cooldowns == nil {
+		p.Cooldowns = map[string]int{}
+	}
+	p.Cooldowns[name] = turns + 1
+}
+
+// coolDown counts the cooldowns down at the end of the player's turn.
+func (p *Player) coolDown() {
+	for name := range p.Cooldowns {
+		if p.Cooldowns[name]--; p.Cooldowns[name] <= 0 {
+			delete(p.Cooldowns, name)
+		}
+	}
 }

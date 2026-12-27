@@ -1,3 +1,6 @@
+# Variables from .env are passed to all recipes
+set dotenv-load
+
 # List all recipes
 default:
     @just --list

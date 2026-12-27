@@ -38,6 +38,9 @@ func TestMaps(t *testing.T) {
 	_, err = games.Create(ctx, other, NewGame{Name: "g", MapID: m.ID, Settings: []byte(`{"dice_sides":0}`)})
 	wantErr(t, err, ErrInvalidInput)
 
+	_, err = games.Create(ctx, other, NewGame{Name: "g", MapID: m.ID, Settings: []byte(`{"start_cahs":1}`)})
+	wantErr(t, err, ErrInvalidInput)
+
 	// The game keeps its board when the map changes or disappears.
 	wantErr(t, maps.Delete(ctx, m.ID, owner), nil)
 	b, err := games.Board(ctx, game.ID, other)

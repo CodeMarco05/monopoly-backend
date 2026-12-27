@@ -34,11 +34,16 @@ func PrisonRules(r *Registry) {
 		Apply: func(c *Context, p *Player, _ json.RawMessage) error {
 			p.Cash -= c.Board.Settings.Bail
 			p.RemoveStatus(StatusPrison)
+			c.Record(Entry{Type: LogLeftPrison, Player: p.ID, Kind: "bail", Amount: c.Board.Settings.Bail})
 			return nil
 		},
 	})
 
 	On(r, goToPrison)
+	On(r, func(_ *Context, e *Hazard) error {
+		e.Costs = e.Costs || e.Field.Type == board.TypeGoToPrison
+		return nil
+	})
 	On(r, servePrisonTurn)
 	On(r, func(c *Context, e *RentDue) error {
 		if e.Owner.Status(StatusPrison) != nil && !c.Board.Settings.PrisonRent {
@@ -56,7 +61,10 @@ func goToPrison(c *Context, e *Landed) error {
 	if i < 0 {
 		return errors.New("map has no prison")
 	}
+	c.Record(Entry{Type: LogSentToPrison, Player: e.Player.ID, From: e.Player.Position, To: c.Board.Fields[i].ID})
 	e.Player.Position = c.Board.Fields[i].ID
+	c.Rolled = true // no further roll, even after doubles
+	e.Player.Count(StatPrisonVisits, 1)
 	return e.Player.SetStatus(StatusPrison, c.Turn, Prison{
 		Reason:    board.TypeGoToPrison,
 		TurnsLeft: c.Board.Settings.PrisonTurns,
@@ -77,6 +85,7 @@ func servePrisonTurn(c *Context, e *TurnEnding) error {
 	prison.TurnsLeft--
 	if prison.TurnsLeft <= 0 {
 		e.Player.RemoveStatus(StatusPrison)
+		c.Record(Entry{Type: LogLeftPrison, Player: e.Player.ID, Kind: "served"})
 		return nil
 	}
 	return e.Player.SetStatus(StatusPrison, status.SinceTurn, prison)

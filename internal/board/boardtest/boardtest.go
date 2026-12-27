@@ -16,6 +16,8 @@ import (
 func Crossing() board.Map {
 	settings := board.DefaultSettings()
 	settings.DiceCount = 1
+	settings.AutoRoutes = false   // tests choose the way themselves
+	settings.LoansEnabled = false // tests that need loans turn them on
 
 	field := func(id, typ, props string) board.Field {
 		return board.Field{

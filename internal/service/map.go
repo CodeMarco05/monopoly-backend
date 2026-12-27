@@ -142,6 +142,6 @@ func toMap(row sqlc.Map) (Map, error) {
 	}
 	return Map{
 		ID: row.ID, OwnerID: row.OwnerID, Name: row.Name, Public: row.Public,
-		Definition: def, Problems: def.Validate(), UpdatedAt: row.UpdatedAt,
+		Definition: def, Problems: append([]string{}, def.Validate()...), UpdatedAt: row.UpdatedAt,
 	}, nil
 }

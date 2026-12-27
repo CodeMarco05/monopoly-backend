@@ -12,6 +12,7 @@ const keyHouses = "houses"
 
 // Building lets players put houses on their lots, which raises the rent.
 func Building(r *Registry) {
+	r.Factor(Factor{Name: "buildings", Weight: 1, Value: sumLots(func(i *PropertyInfo) int { return i.Houses * i.HouseCost })})
 	r.Action(Action{
 		Name:      "build",
 		Phase:     PhaseTurn,
@@ -35,6 +36,8 @@ func Building(r *Registry) {
 			}
 			p.Cash -= property.HouseCost
 			houses[in.Lot]++
+			p.Count(StatHousesBuilt, 1)
+			c.Record(Entry{Type: LogBuilt, Player: p.ID, Lot: in.Lot, Amount: property.HouseCost})
 			return c.Store(keyHouses, houses)
 		},
 	})
@@ -47,6 +50,8 @@ func Building(r *Registry) {
 		houses, err := Houses(c.State)
 		if n := min(houses[e.Field.ID], len(property.HouseRents)); n > 0 {
 			e.Amount = property.HouseRents[n-1]
+		} else if c.Board.Settings.DoubleRentFullGroup && property.Group != "" && ownsGroup(c, e.Owner, property.Group) {
+			e.Amount *= 2
 		}
 		return err
 	})
@@ -73,14 +78,35 @@ func buildableLots(c *Context, p *Player) []string {
 func buildable(c *Context, p *Player, lot string) (board.Property, bool) {
 	var property board.Property
 	field, ok := c.Board.Field(lot)
-	if !ok || field.Type != board.TypeProperty || json.Unmarshal(field.Props, &property) != nil {
+	if !c.Board.Settings.BuildingEnabled || !ok || field.Type != board.TypeProperty || json.Unmarshal(field.Props, &property) != nil {
 		return property, false
 	}
 	houses, err := Houses(c.State)
 	if err != nil || c.Owner(lot) != p || houses[lot] >= len(property.HouseRents) || p.Cash < property.HouseCost {
 		return property, false
 	}
+	if c.Board.Settings.EvenBuilding && !isLowest(c, p, property.Group, houses, lot) {
+		return property, false
+	}
 	return property, c.Board.Settings.BuildWithoutGroup || ownsGroup(c, p, property.Group)
+}
+
+// isLowest reports whether no other lot of the group, that the player owns
+// and can still build on, has fewer houses.
+func isLowest(c *Context, p *Player, group string, houses map[string]int, lot string) bool {
+	if group == "" {
+		return true
+	}
+	for _, f := range c.Board.Fields {
+		var property board.Property
+		if f.Type != board.TypeProperty || json.Unmarshal(f.Props, &property) != nil || property.Group != group {
+			continue
+		}
+		if c.Owner(f.ID) == p && len(property.HouseRents) > houses[f.ID] && houses[f.ID] < houses[lot] {
+			return false
+		}
+	}
+	return true
 }
 
 // ownsGroup reports whether the player owns every property of a group. A

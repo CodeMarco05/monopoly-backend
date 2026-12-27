@@ -40,7 +40,9 @@ func (g *game) options(id uuid.UUID, want ...string) {
 	g.t.Helper()
 	var got []string
 	for _, o := range g.e.Options(g.m, g.s, id) {
-		got = append(got, o.Name)
+		if o.Name != "propose_trade" {
+			got = append(got, o.Name)
+		}
 	}
 	if !slices.Equal(got, want) {
 		g.t.Fatalf("got options %v, want %v", got, want)
@@ -69,6 +71,10 @@ func TestCrossingBuyAndRent(t *testing.T) {
 	g.do(b, "choose_direction", `{"direction":"north"}`)
 	if got := []int{g.s.Player(a).Cash, g.s.Player(b).Cash}; !slices.Equal(got, []int{1410, 1490}) {
 		t.Fatalf("cash after rent: %v", got)
+	}
+	owner, payer := g.s.Player(a).Stats, g.s.Player(b).Stats
+	if owner[StatPropertiesBought] != 1 || owner[StatRentCollected] != 10 || payer[StatRentPaid] != 10 {
+		t.Fatalf("stats: owner %v, payer %v", owner, payer)
 	}
 	g.do(b, "end_turn", "")
 

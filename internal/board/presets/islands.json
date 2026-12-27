@@ -1,0 +1,1316 @@
+{
+ "start": "landing-jetty",
+ "fields": [
+  {
+   "id": "landing-jetty",
+   "type": "plain",
+   "name": "Landing Jetty",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "shell-beach",
+   "type": "property",
+   "name": "Shell Beach",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 0,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 70,
+    "rent": 7,
+    "group": "shells",
+    "house_cost": 50,
+    "house_rents": [
+     28,
+     70,
+     154,
+     224,
+     294
+    ]
+   }
+  },
+  {
+   "id": "coral-cove",
+   "type": "property",
+   "name": "Coral Cove",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 0,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 70,
+    "rent": 7,
+    "group": "shells",
+    "house_cost": 50,
+    "house_rents": [
+     28,
+     70,
+     154,
+     224,
+     294
+    ]
+   }
+  },
+  {
+   "id": "harbor-dues",
+   "type": "tax",
+   "name": "Harbor Dues",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "props": {
+    "amount": 70
+   }
+  },
+  {
+   "id": "driftwood",
+   "type": "property",
+   "name": "Driftwood",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 20,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 70,
+    "rent": 7,
+    "group": "shells",
+    "house_cost": 50,
+    "house_rents": [
+     28,
+     70,
+     154,
+     224,
+     294
+    ]
+   }
+  },
+  {
+   "id": "palm-grove",
+   "type": "property",
+   "name": "Palm Grove",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 20
+    },
+    {
+     "x": 20,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "palms",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "brig",
+   "type": "prison",
+   "name": "Brig",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 20,
+     "y": 20
+    },
+    {
+     "x": 30,
+     "y": 20
+    },
+    {
+     "x": 30,
+     "y": 30
+    },
+    {
+     "x": 20,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "coconut-walk",
+   "type": "property",
+   "name": "Coconut Walk",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 20,
+     "y": 20
+    },
+    {
+     "x": 20,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "palms",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "banana-shed",
+   "type": "property",
+   "name": "Banana Shed",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 60,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 60,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "palms",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "signal-fire",
+   "type": "plain",
+   "name": "Signal Fire",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 60,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "id": "lagoon-view",
+   "type": "property",
+   "name": "Lagoon View",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 60,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "lagoon",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "turtle-bay",
+   "type": "property",
+   "name": "Turtle Bay",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "lagoon",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "press-gang",
+   "type": "go_to_prison",
+   "name": "Press Gang",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 10
+    },
+    {
+     "x": 80,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "lookout",
+   "type": "plain",
+   "name": "Lookout",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 80,
+     "y": 10
+    },
+    {
+     "x": 90,
+     "y": 10
+    },
+    {
+     "x": 90,
+     "y": 20
+    },
+    {
+     "x": 80,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "id": "reef-house",
+   "type": "property",
+   "name": "Reef House",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 80,
+     "y": 20
+    },
+    {
+     "x": 90,
+     "y": 20
+    },
+    {
+     "x": 90,
+     "y": 30
+    },
+    {
+     "x": 80,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "lagoon",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "hammock",
+   "type": "plain",
+   "name": "Hammock",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 80,
+     "y": 20
+    },
+    {
+     "x": 80,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "rum-store",
+   "type": "property",
+   "name": "Rum Store",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 30,
+     "y": 80
+    },
+    {
+     "x": 40,
+     "y": 80
+    },
+    {
+     "x": 40,
+     "y": 90
+    },
+    {
+     "x": 30,
+     "y": 90
+    }
+   ],
+   "props": {
+    "price": 210,
+    "rent": 21,
+    "group": "trade",
+    "house_cost": 100,
+    "house_rents": [
+     84,
+     210,
+     462,
+     672,
+     882
+    ]
+   }
+  },
+  {
+   "id": "sail-loft",
+   "type": "property",
+   "name": "Sail Loft",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 30,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 80
+    },
+    {
+     "x": 30,
+     "y": 80
+    }
+   ],
+   "props": {
+    "price": 210,
+    "rent": 21,
+    "group": "trade",
+    "house_cost": 100,
+    "house_rents": [
+     84,
+     210,
+     462,
+     672,
+     882
+    ]
+   }
+  },
+  {
+   "id": "crow's-nest",
+   "type": "plain",
+   "name": "Crow's Nest",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 70
+    },
+    {
+     "x": 30,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "trading-post",
+   "type": "property",
+   "name": "Trading Post",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 210,
+    "rent": 21,
+    "group": "trade",
+    "house_cost": 100,
+    "house_rents": [
+     84,
+     210,
+     462,
+     672,
+     882
+    ]
+   }
+  },
+  {
+   "id": "ash-slope",
+   "type": "property",
+   "name": "Ash Slope",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 70
+    },
+    {
+     "x": 50,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "volcano",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "lava-field",
+   "type": "property",
+   "name": "Lava Field",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 50,
+     "y": 70
+    },
+    {
+     "x": 60,
+     "y": 70
+    },
+    {
+     "x": 60,
+     "y": 80
+    },
+    {
+     "x": 50,
+     "y": 80
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "volcano",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "pirate-tribute",
+   "type": "tax",
+   "name": "Pirate Tribute",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 50,
+     "y": 80
+    },
+    {
+     "x": 60,
+     "y": 80
+    },
+    {
+     "x": 60,
+     "y": 90
+    },
+    {
+     "x": 50,
+     "y": 90
+    }
+   ],
+   "props": {
+    "amount": 130
+   }
+  },
+  {
+   "id": "ember-ridge",
+   "type": "property",
+   "name": "Ember Ridge",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 40,
+     "y": 80
+    },
+    {
+     "x": 50,
+     "y": 80
+    },
+    {
+     "x": 50,
+     "y": 90
+    },
+    {
+     "x": 40,
+     "y": 90
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "volcano",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "parrot-perch",
+   "type": "property",
+   "name": "Parrot Perch",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "pirates",
+    "house_cost": 150,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "rope-bridge",
+   "type": "plain",
+   "name": "Rope Bridge",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "black-flag",
+   "type": "property",
+   "name": "Black Flag",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "pirates",
+    "house_cost": 150,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "plank-end",
+   "type": "property",
+   "name": "Plank End",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 60,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 60,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "pirates",
+    "house_cost": 150,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "stepping-stones",
+   "type": "plain",
+   "name": "Stepping Stones",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 60,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "map-cave",
+   "type": "property",
+   "name": "Map Cave",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 60,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "treasure",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "sandbar",
+   "type": "plain",
+   "name": "Sandbar",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 70
+    },
+    {
+     "x": 60,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "gold-hoard",
+   "type": "property",
+   "name": "Gold Hoard",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 70
+    },
+    {
+     "x": 20,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "treasure",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "long-pier",
+   "type": "plain",
+   "name": "Long Pier",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 70
+    },
+    {
+     "x": 10,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "captain's-chest",
+   "type": "property",
+   "name": "Captain's Chest",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 20,
+     "y": 50
+    },
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "treasure",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "mangroves",
+   "type": "plain",
+   "name": "Mangroves",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 20,
+     "y": 40
+    },
+    {
+     "x": 20,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "tide-pool",
+   "type": "plain",
+   "name": "Tide Pool",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 20,
+     "y": 30
+    },
+    {
+     "x": 20,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "landing-jetty",
+   "to": "shell-beach"
+  },
+  {
+   "from": "shell-beach",
+   "to": "coral-cove"
+  },
+  {
+   "from": "coral-cove",
+   "to": "harbor-dues"
+  },
+  {
+   "from": "harbor-dues",
+   "to": "driftwood"
+  },
+  {
+   "from": "driftwood",
+   "to": "palm-grove",
+   "direction": "south"
+  },
+  {
+   "from": "palm-grove",
+   "to": "brig"
+  },
+  {
+   "from": "brig",
+   "to": "coconut-walk"
+  },
+  {
+   "from": "coconut-walk",
+   "to": "landing-jetty"
+  },
+  {
+   "from": "banana-shed",
+   "to": "signal-fire",
+   "direction": "north"
+  },
+  {
+   "from": "signal-fire",
+   "to": "lagoon-view"
+  },
+  {
+   "from": "lagoon-view",
+   "to": "turtle-bay"
+  },
+  {
+   "from": "turtle-bay",
+   "to": "press-gang"
+  },
+  {
+   "from": "press-gang",
+   "to": "lookout"
+  },
+  {
+   "from": "lookout",
+   "to": "reef-house"
+  },
+  {
+   "from": "reef-house",
+   "to": "hammock"
+  },
+  {
+   "from": "hammock",
+   "to": "banana-shed"
+  },
+  {
+   "from": "rum-store",
+   "to": "sail-loft"
+  },
+  {
+   "from": "sail-loft",
+   "to": "crow's-nest"
+  },
+  {
+   "from": "crow's-nest",
+   "to": "trading-post",
+   "direction": "east"
+  },
+  {
+   "from": "trading-post",
+   "to": "ash-slope"
+  },
+  {
+   "from": "ash-slope",
+   "to": "lava-field"
+  },
+  {
+   "from": "lava-field",
+   "to": "pirate-tribute"
+  },
+  {
+   "from": "pirate-tribute",
+   "to": "ember-ridge"
+  },
+  {
+   "from": "ember-ridge",
+   "to": "rum-store"
+  },
+  {
+   "from": "driftwood",
+   "to": "parrot-perch",
+   "direction": "east"
+  },
+  {
+   "from": "parrot-perch",
+   "to": "rope-bridge"
+  },
+  {
+   "from": "rope-bridge",
+   "to": "black-flag"
+  },
+  {
+   "from": "black-flag",
+   "to": "lagoon-view"
+  },
+  {
+   "from": "banana-shed",
+   "to": "plank-end",
+   "direction": "south"
+  },
+  {
+   "from": "plank-end",
+   "to": "stepping-stones"
+  },
+  {
+   "from": "stepping-stones",
+   "to": "map-cave"
+  },
+  {
+   "from": "map-cave",
+   "to": "sandbar"
+  },
+  {
+   "from": "sandbar",
+   "to": "ash-slope"
+  },
+  {
+   "from": "crow's-nest",
+   "to": "gold-hoard",
+   "direction": "west"
+  },
+  {
+   "from": "gold-hoard",
+   "to": "long-pier"
+  },
+  {
+   "from": "long-pier",
+   "to": "captain's-chest"
+  },
+  {
+   "from": "captain's-chest",
+   "to": "mangroves"
+  },
+  {
+   "from": "mangroves",
+   "to": "tide-pool"
+  },
+  {
+   "from": "tide-pool",
+   "to": "coconut-walk"
+  }
+ ],
+ "settings": {
+  "start_cash": 1500,
+  "start_bonus": 200
+ }
+}

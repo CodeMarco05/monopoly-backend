@@ -8,7 +8,11 @@ import (
 
 // Taxes charges players who land on a tax field.
 func Taxes(r *Registry) {
-	On(r, func(_ *Context, e *Landed) error {
+	On(r, func(_ *Context, e *Hazard) error {
+		e.Costs = e.Costs || e.Field.Type == board.TypeTax
+		return nil
+	})
+	On(r, func(c *Context, e *Landed) error {
 		if e.Field.Type != board.TypeTax {
 			return nil
 		}
@@ -17,6 +21,8 @@ func Taxes(r *Registry) {
 			return err
 		}
 		e.Player.Cash -= tax.Amount
+		e.Player.Count(StatTaxesPaid, tax.Amount)
+		c.Record(Entry{Type: LogPaidTax, Player: e.Player.ID, Lot: e.Field.ID, Amount: tax.Amount})
 		return nil
 	})
 }

@@ -41,13 +41,28 @@ func Movement(r *Registry) {
 }
 
 func roll(c *Context, p *Player, _ json.RawMessage) error {
-	c.LastRoll = c.Dice(c.Board.Settings.DiceCount, c.Board.Settings.DiceSides)
-	c.Rolled = true
-	steps := 0
-	for _, die := range c.LastRoll {
-		steps += die
+	rolled := &Rolling{Player: p, Dice: c.Dice(c.Board.Settings.DiceCount, c.Board.Settings.DiceSides)}
+	if err := Emit(c, rolled); err != nil {
+		return err
 	}
-	return walk(c, p, steps)
+	c.LastRoll = rolled.Dice
+	entry := Entry{Type: LogRolled, Player: p.ID, Dice: rolled.Dice}
+	if status := p.Status(StatusSpecialDice); status != nil {
+		var bought SpecialDice
+		if err := json.Unmarshal(status.Data, &bought); err != nil {
+			return err
+		}
+		entry.Kind = bought.Kind
+	}
+	c.Record(entry)
+	// With equal dice the player may roll again, once this move is done.
+	c.Rolled = !(c.Board.Settings.DoublesRollAgain && doubles(c.LastRoll))
+	p.Count(StatDiceRolls, 1)
+	return walk(c, p, sum(c.LastRoll))
+}
+
+func doubles(dice []int) bool {
+	return len(dice) > 1 && !slices.ContainsFunc(dice, func(d int) bool { return d != dice[0] })
 }
 
 func chooseDirection(c *Context, p *Player, params json.RawMessage) error {
@@ -85,7 +100,17 @@ func walk(c *Context, p *Player, steps int) error {
 				return err
 			}
 		default:
-			return c.PushPhase(PhaseMove, Move{StepsLeft: steps, Ways: ways})
+			// Without automatic routes the player chooses on the spot.
+			if !c.Board.Settings.AutoRoutes {
+				return c.PushPhase(PhaseMove, Move{StepsLeft: steps, Ways: ways})
+			}
+			way, err := takeRoute(c, p, ways)
+			if err != nil {
+				return err
+			}
+			if err := step(c, p, way.To); err != nil {
+				return err
+			}
 		}
 	}
 	field, ok := c.Board.Field(p.Position)
@@ -100,6 +125,7 @@ func step(c *Context, p *Player, to string) error {
 	if !ok {
 		return fmt.Errorf("unknown field %q", to)
 	}
+	c.Record(Entry{Type: LogMoved, Player: p.ID, From: p.Position, To: to})
 	p.Position = to
 	return Emit(c, &Stepped{Player: p, Field: field})
 }

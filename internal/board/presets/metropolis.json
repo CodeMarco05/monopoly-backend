@@ -1,0 +1,1439 @@
+{
+ "start": "central-station",
+ "fields": [
+  {
+   "id": "central-station",
+   "type": "plain",
+   "name": "Central Station",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 100
+    },
+    {
+     "x": 10,
+     "y": 100
+    },
+    {
+     "x": 10,
+     "y": 110
+    },
+    {
+     "x": 0,
+     "y": 110
+    }
+   ]
+  },
+  {
+   "id": "cobbler-alley",
+   "type": "property",
+   "name": "Cobbler Alley",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 90
+    },
+    {
+     "x": 10,
+     "y": 90
+    },
+    {
+     "x": 10,
+     "y": 100
+    },
+    {
+     "x": 0,
+     "y": 100
+    }
+   ],
+   "props": {
+    "price": 60,
+    "rent": 6,
+    "group": "old town",
+    "house_cost": 50,
+    "house_rents": [
+     24,
+     60,
+     132,
+     192,
+     252
+    ]
+   }
+  },
+  {
+   "id": "flea-market",
+   "type": "plain",
+   "name": "Flea Market",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 80
+    },
+    {
+     "x": 10,
+     "y": 80
+    },
+    {
+     "x": 10,
+     "y": 90
+    },
+    {
+     "x": 0,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "id": "tanner-street",
+   "type": "property",
+   "name": "Tanner Street",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 70
+    },
+    {
+     "x": 10,
+     "y": 70
+    },
+    {
+     "x": 10,
+     "y": 80
+    },
+    {
+     "x": 0,
+     "y": 80
+    }
+   ],
+   "props": {
+    "price": 60,
+    "rent": 6,
+    "group": "old town",
+    "house_cost": 50,
+    "house_rents": [
+     24,
+     60,
+     132,
+     192,
+     252
+    ]
+   }
+  },
+  {
+   "id": "city-levy",
+   "type": "tax",
+   "name": "City Levy",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 0,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 70
+    },
+    {
+     "x": 0,
+     "y": 70
+    }
+   ],
+   "props": {
+    "amount": 200
+   }
+  },
+  {
+   "id": "signal-road",
+   "type": "property",
+   "name": "Signal Road",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 0,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 0,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 100,
+    "rent": 10,
+    "group": "rail yard",
+    "house_cost": 50,
+    "house_rents": [
+     40,
+     100,
+     220,
+     320,
+     420
+    ]
+   }
+  },
+  {
+   "id": "boxcar-avenue",
+   "type": "property",
+   "name": "Boxcar Avenue",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 0,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 100,
+    "rent": 10,
+    "group": "rail yard",
+    "house_cost": 50,
+    "house_rents": [
+     40,
+     100,
+     220,
+     320,
+     420
+    ]
+   }
+  },
+  {
+   "id": "fountain-square",
+   "type": "plain",
+   "name": "Fountain Square",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 0,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "depot-lane",
+   "type": "property",
+   "name": "Depot Lane",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 0,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 120,
+    "rent": 12,
+    "group": "rail yard",
+    "house_cost": 50,
+    "house_rents": [
+     48,
+     120,
+     264,
+     384,
+     504
+    ]
+   }
+  },
+  {
+   "id": "tulip-walk",
+   "type": "property",
+   "name": "Tulip Walk",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 0,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 140,
+    "rent": 14,
+    "group": "gardens",
+    "house_cost": 100,
+    "house_rents": [
+     56,
+     140,
+     308,
+     448,
+     588
+    ]
+   }
+  },
+  {
+   "id": "lockup",
+   "type": "prison",
+   "name": "Lockup",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "rose-terrace",
+   "type": "property",
+   "name": "Rose Terrace",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 140,
+    "rent": 14,
+    "group": "gardens",
+    "house_cost": 100,
+    "house_rents": [
+     56,
+     140,
+     308,
+     448,
+     588
+    ]
+   }
+  },
+  {
+   "id": "ivy-crescent",
+   "type": "property",
+   "name": "Ivy Crescent",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 20,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 160,
+    "rent": 16,
+    "group": "gardens",
+    "house_cost": 100,
+    "house_rents": [
+     64,
+     160,
+     352,
+     512,
+     672
+    ]
+   }
+  },
+  {
+   "id": "night-market",
+   "type": "plain",
+   "name": "Night Market",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "canvas-street",
+   "type": "property",
+   "name": "Canvas Street",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 180,
+    "rent": 18,
+    "group": "arts",
+    "house_cost": 100,
+    "house_rents": [
+     72,
+     180,
+     396,
+     576,
+     756
+    ]
+   }
+  },
+  {
+   "id": "gallery-row",
+   "type": "property",
+   "name": "Gallery Row",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 180,
+    "rent": 18,
+    "group": "arts",
+    "house_cost": 100,
+    "house_rents": [
+     72,
+     180,
+     396,
+     576,
+     756
+    ]
+   }
+  },
+  {
+   "id": "water-rates",
+   "type": "tax",
+   "name": "Water Rates",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 60,
+     "y": 10
+    }
+   ],
+   "props": {
+    "amount": 100
+   }
+  },
+  {
+   "id": "opera-boulevard",
+   "type": "property",
+   "name": "Opera Boulevard",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 200,
+    "rent": 20,
+    "group": "arts",
+    "house_cost": 100,
+    "house_rents": [
+     80,
+     200,
+     440,
+     640,
+     840
+    ]
+   }
+  },
+  {
+   "id": "copper-wharf",
+   "type": "property",
+   "name": "Copper Wharf",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 10
+    },
+    {
+     "x": 80,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "docks",
+    "house_cost": 150,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "lighthouse-park",
+   "type": "plain",
+   "name": "Lighthouse Park",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 90,
+     "y": 0
+    },
+    {
+     "x": 100,
+     "y": 0
+    },
+    {
+     "x": 100,
+     "y": 10
+    },
+    {
+     "x": 90,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "anchor-road",
+   "type": "property",
+   "name": "Anchor Road",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 100,
+     "y": 0
+    },
+    {
+     "x": 110,
+     "y": 0
+    },
+    {
+     "x": 110,
+     "y": 10
+    },
+    {
+     "x": 100,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "docks",
+    "house_cost": 150,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "harbor-parade",
+   "type": "property",
+   "name": "Harbor Parade",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 100,
+     "y": 10
+    },
+    {
+     "x": 110,
+     "y": 10
+    },
+    {
+     "x": 110,
+     "y": 20
+    },
+    {
+     "x": 100,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 240,
+    "rent": 24,
+    "group": "docks",
+    "house_cost": 150,
+    "house_rents": [
+     96,
+     240,
+     528,
+     768,
+     1008
+    ]
+   }
+  },
+  {
+   "id": "town-hall",
+   "type": "plain",
+   "name": "Town Hall",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 100,
+     "y": 20
+    },
+    {
+     "x": 110,
+     "y": 20
+    },
+    {
+     "x": 110,
+     "y": 30
+    },
+    {
+     "x": 100,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "neon-avenue",
+   "type": "property",
+   "name": "Neon Avenue",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 100,
+     "y": 30
+    },
+    {
+     "x": 110,
+     "y": 30
+    },
+    {
+     "x": 110,
+     "y": 40
+    },
+    {
+     "x": 100,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "downtown",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "arcade-street",
+   "type": "property",
+   "name": "Arcade Street",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 100,
+     "y": 40
+    },
+    {
+     "x": 110,
+     "y": 40
+    },
+    {
+     "x": 110,
+     "y": 50
+    },
+    {
+     "x": 100,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "downtown",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "police-raid",
+   "type": "go_to_prison",
+   "name": "Police Raid",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 100,
+     "y": 50
+    },
+    {
+     "x": 110,
+     "y": 50
+    },
+    {
+     "x": 110,
+     "y": 60
+    },
+    {
+     "x": 100,
+     "y": 60
+    }
+   ]
+  },
+  {
+   "id": "metro-plaza",
+   "type": "property",
+   "name": "Metro Plaza",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 100,
+     "y": 60
+    },
+    {
+     "x": 110,
+     "y": 60
+    },
+    {
+     "x": 110,
+     "y": 70
+    },
+    {
+     "x": 100,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 280,
+    "rent": 28,
+    "group": "downtown",
+    "house_cost": 150,
+    "house_rents": [
+     112,
+     280,
+     616,
+     896,
+     1176
+    ]
+   }
+  },
+  {
+   "id": "summit-drive",
+   "type": "property",
+   "name": "Summit Drive",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 100,
+     "y": 70
+    },
+    {
+     "x": 110,
+     "y": 70
+    },
+    {
+     "x": 110,
+     "y": 80
+    },
+    {
+     "x": 100,
+     "y": 80
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "hills",
+    "house_cost": 200,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "viewpoint",
+   "type": "plain",
+   "name": "Viewpoint",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 100,
+     "y": 80
+    },
+    {
+     "x": 110,
+     "y": 80
+    },
+    {
+     "x": 110,
+     "y": 90
+    },
+    {
+     "x": 100,
+     "y": 90
+    }
+   ]
+  },
+  {
+   "id": "cedar-heights",
+   "type": "property",
+   "name": "Cedar Heights",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 100,
+     "y": 90
+    },
+    {
+     "x": 110,
+     "y": 90
+    },
+    {
+     "x": 110,
+     "y": 100
+    },
+    {
+     "x": 100,
+     "y": 100
+    }
+   ],
+   "props": {
+    "price": 300,
+    "rent": 30,
+    "group": "hills",
+    "house_cost": 200,
+    "house_rents": [
+     120,
+     300,
+     660,
+     960,
+     1260
+    ]
+   }
+  },
+  {
+   "id": "falcon-ridge",
+   "type": "property",
+   "name": "Falcon Ridge",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 110,
+     "y": 100
+    },
+    {
+     "x": 110,
+     "y": 110
+    },
+    {
+     "x": 100,
+     "y": 110
+    }
+   ],
+   "props": {
+    "price": 320,
+    "rent": 32,
+    "group": "hills",
+    "house_cost": 200,
+    "house_rents": [
+     128,
+     320,
+     704,
+     1024,
+     1344
+    ]
+   }
+  },
+  {
+   "id": "sky-bridge",
+   "type": "plain",
+   "name": "Sky Bridge",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 90,
+     "y": 100
+    },
+    {
+     "x": 100,
+     "y": 100
+    },
+    {
+     "x": 100,
+     "y": 110
+    },
+    {
+     "x": 90,
+     "y": 110
+    }
+   ]
+  },
+  {
+   "id": "luxury-duty",
+   "type": "tax",
+   "name": "Luxury Duty",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 80,
+     "y": 100
+    },
+    {
+     "x": 90,
+     "y": 100
+    },
+    {
+     "x": 90,
+     "y": 110
+    },
+    {
+     "x": 80,
+     "y": 110
+    }
+   ],
+   "props": {
+    "amount": 150
+   }
+  },
+  {
+   "id": "crown-gardens",
+   "type": "property",
+   "name": "Crown Gardens",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 70,
+     "y": 100
+    },
+    {
+     "x": 80,
+     "y": 100
+    },
+    {
+     "x": 80,
+     "y": 110
+    },
+    {
+     "x": 70,
+     "y": 110
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "skyline",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "observatory",
+   "type": "plain",
+   "name": "Observatory",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 100
+    },
+    {
+     "x": 70,
+     "y": 100
+    },
+    {
+     "x": 70,
+     "y": 110
+    },
+    {
+     "x": 60,
+     "y": 110
+    }
+   ]
+  },
+  {
+   "id": "aurora-tower",
+   "type": "property",
+   "name": "Aurora Tower",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 50,
+     "y": 100
+    },
+    {
+     "x": 60,
+     "y": 100
+    },
+    {
+     "x": 60,
+     "y": 110
+    },
+    {
+     "x": 50,
+     "y": 110
+    }
+   ],
+   "props": {
+    "price": 370,
+    "rent": 37,
+    "group": "skyline",
+    "house_cost": 200,
+    "house_rents": [
+     148,
+     370,
+     814,
+     1184,
+     1554
+    ]
+   }
+  },
+  {
+   "id": "botanic-dome",
+   "type": "plain",
+   "name": "Botanic Dome",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 40,
+     "y": 100
+    },
+    {
+     "x": 50,
+     "y": 100
+    },
+    {
+     "x": 50,
+     "y": 110
+    },
+    {
+     "x": 40,
+     "y": 110
+    }
+   ]
+  },
+  {
+   "id": "zenith-square",
+   "type": "property",
+   "name": "Zenith Square",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 30,
+     "y": 100
+    },
+    {
+     "x": 40,
+     "y": 100
+    },
+    {
+     "x": 40,
+     "y": 110
+    },
+    {
+     "x": 30,
+     "y": 110
+    }
+   ],
+   "props": {
+    "price": 400,
+    "rent": 40,
+    "group": "skyline",
+    "house_cost": 200,
+    "house_rents": [
+     160,
+     400,
+     880,
+     1280,
+     1680
+    ]
+   }
+  },
+  {
+   "id": "road-tax",
+   "type": "tax",
+   "name": "Road Tax",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 20,
+     "y": 100
+    },
+    {
+     "x": 30,
+     "y": 100
+    },
+    {
+     "x": 30,
+     "y": 110
+    },
+    {
+     "x": 20,
+     "y": 110
+    }
+   ],
+   "props": {
+    "amount": 75
+   }
+  },
+  {
+   "id": "last-stop",
+   "type": "plain",
+   "name": "Last Stop",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 10,
+     "y": 100
+    },
+    {
+     "x": 20,
+     "y": 100
+    },
+    {
+     "x": 20,
+     "y": 110
+    },
+    {
+     "x": 10,
+     "y": 110
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "central-station",
+   "to": "cobbler-alley"
+  },
+  {
+   "from": "cobbler-alley",
+   "to": "flea-market"
+  },
+  {
+   "from": "flea-market",
+   "to": "tanner-street"
+  },
+  {
+   "from": "tanner-street",
+   "to": "city-levy"
+  },
+  {
+   "from": "city-levy",
+   "to": "signal-road"
+  },
+  {
+   "from": "signal-road",
+   "to": "boxcar-avenue"
+  },
+  {
+   "from": "boxcar-avenue",
+   "to": "fountain-square"
+  },
+  {
+   "from": "fountain-square",
+   "to": "depot-lane"
+  },
+  {
+   "from": "depot-lane",
+   "to": "tulip-walk"
+  },
+  {
+   "from": "tulip-walk",
+   "to": "lockup"
+  },
+  {
+   "from": "lockup",
+   "to": "rose-terrace"
+  },
+  {
+   "from": "rose-terrace",
+   "to": "ivy-crescent"
+  },
+  {
+   "from": "ivy-crescent",
+   "to": "night-market"
+  },
+  {
+   "from": "night-market",
+   "to": "canvas-street"
+  },
+  {
+   "from": "canvas-street",
+   "to": "gallery-row"
+  },
+  {
+   "from": "gallery-row",
+   "to": "water-rates"
+  },
+  {
+   "from": "water-rates",
+   "to": "opera-boulevard"
+  },
+  {
+   "from": "opera-boulevard",
+   "to": "copper-wharf"
+  },
+  {
+   "from": "copper-wharf",
+   "to": "lighthouse-park"
+  },
+  {
+   "from": "lighthouse-park",
+   "to": "anchor-road"
+  },
+  {
+   "from": "anchor-road",
+   "to": "harbor-parade"
+  },
+  {
+   "from": "harbor-parade",
+   "to": "town-hall"
+  },
+  {
+   "from": "town-hall",
+   "to": "neon-avenue"
+  },
+  {
+   "from": "neon-avenue",
+   "to": "arcade-street"
+  },
+  {
+   "from": "arcade-street",
+   "to": "police-raid"
+  },
+  {
+   "from": "police-raid",
+   "to": "metro-plaza"
+  },
+  {
+   "from": "metro-plaza",
+   "to": "summit-drive"
+  },
+  {
+   "from": "summit-drive",
+   "to": "viewpoint"
+  },
+  {
+   "from": "viewpoint",
+   "to": "cedar-heights"
+  },
+  {
+   "from": "cedar-heights",
+   "to": "falcon-ridge"
+  },
+  {
+   "from": "falcon-ridge",
+   "to": "sky-bridge"
+  },
+  {
+   "from": "sky-bridge",
+   "to": "luxury-duty"
+  },
+  {
+   "from": "luxury-duty",
+   "to": "crown-gardens"
+  },
+  {
+   "from": "crown-gardens",
+   "to": "observatory"
+  },
+  {
+   "from": "observatory",
+   "to": "aurora-tower"
+  },
+  {
+   "from": "aurora-tower",
+   "to": "botanic-dome"
+  },
+  {
+   "from": "botanic-dome",
+   "to": "zenith-square"
+  },
+  {
+   "from": "zenith-square",
+   "to": "road-tax"
+  },
+  {
+   "from": "road-tax",
+   "to": "last-stop"
+  },
+  {
+   "from": "last-stop",
+   "to": "central-station"
+  }
+ ],
+ "settings": {}
+}

@@ -1,0 +1,1471 @@
+{
+ "start": "starting-grid",
+ "fields": [
+  {
+   "id": "starting-grid",
+   "type": "plain",
+   "name": "Starting Grid",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "kart-corner",
+   "type": "property",
+   "name": "Kart Corner",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "karts",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "paddock",
+   "type": "plain",
+   "name": "Paddock",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 20,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "gravel-bend",
+   "type": "property",
+   "name": "Gravel Bend",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 80,
+    "rent": 8,
+    "group": "karts",
+    "house_cost": 50,
+    "house_rents": [
+     32,
+     80,
+     176,
+     256,
+     336
+    ]
+   }
+  },
+  {
+   "id": "entry-fee",
+   "type": "tax",
+   "name": "Entry Fee",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    }
+   ],
+   "props": {
+    "amount": 100
+   }
+  },
+  {
+   "id": "tyre-stack",
+   "type": "property",
+   "name": "Tyre Stack",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "tyres",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "rubber-road",
+   "type": "property",
+   "name": "Rubber Road",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 60,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 60,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "tyres",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "pressure-point",
+   "type": "property",
+   "name": "Pressure Point",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 70,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 80,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 130,
+    "rent": 13,
+    "group": "tyres",
+    "house_cost": 50,
+    "house_rents": [
+     52,
+     130,
+     286,
+     416,
+     546
+    ]
+   }
+  },
+  {
+   "id": "chicane",
+   "type": "plain",
+   "name": "Chicane",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 80,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 0
+    },
+    {
+     "x": 90,
+     "y": 10
+    },
+    {
+     "x": 80,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "fuel-depot",
+   "type": "property",
+   "name": "Fuel Depot",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 90,
+     "y": 0
+    },
+    {
+     "x": 100,
+     "y": 0
+    },
+    {
+     "x": 100,
+     "y": 10
+    },
+    {
+     "x": 90,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "fuel",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "octane-alley",
+   "type": "property",
+   "name": "Octane Alley",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 100,
+     "y": 0
+    },
+    {
+     "x": 110,
+     "y": 0
+    },
+    {
+     "x": 110,
+     "y": 10
+    },
+    {
+     "x": 100,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "fuel",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "nitro-lane",
+   "type": "property",
+   "name": "Nitro Lane",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 110,
+     "y": 0
+    },
+    {
+     "x": 120,
+     "y": 0
+    },
+    {
+     "x": 120,
+     "y": 10
+    },
+    {
+     "x": 110,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 170,
+    "rent": 17,
+    "group": "fuel",
+    "house_cost": 100,
+    "house_rents": [
+     68,
+     170,
+     374,
+     544,
+     714
+    ]
+   }
+  },
+  {
+   "id": "lockup",
+   "type": "prison",
+   "name": "Lockup",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 120,
+     "y": 0
+    },
+    {
+     "x": 130,
+     "y": 0
+    },
+    {
+     "x": 130,
+     "y": 10
+    },
+    {
+     "x": 120,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "piston-place",
+   "type": "property",
+   "name": "Piston Place",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 120,
+     "y": 10
+    },
+    {
+     "x": 130,
+     "y": 10
+    },
+    {
+     "x": 130,
+     "y": 20
+    },
+    {
+     "x": 120,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "engines",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "grandstand-view",
+   "type": "plain",
+   "name": "Grandstand View",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 120,
+     "y": 20
+    },
+    {
+     "x": 130,
+     "y": 20
+    },
+    {
+     "x": 130,
+     "y": 30
+    },
+    {
+     "x": 120,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "turbo-turn",
+   "type": "property",
+   "name": "Turbo Turn",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 120,
+     "y": 30
+    },
+    {
+     "x": 130,
+     "y": 30
+    },
+    {
+     "x": 130,
+     "y": 40
+    },
+    {
+     "x": 120,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "engines",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "marshal-post",
+   "type": "plain",
+   "name": "Marshal Post",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 120,
+     "y": 40
+    },
+    {
+     "x": 130,
+     "y": 40
+    },
+    {
+     "x": 130,
+     "y": 50
+    },
+    {
+     "x": 120,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "gearbox-way",
+   "type": "property",
+   "name": "Gearbox Way",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 120,
+     "y": 50
+    },
+    {
+     "x": 130,
+     "y": 50
+    },
+    {
+     "x": 130,
+     "y": 60
+    },
+    {
+     "x": 120,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "engines",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  },
+  {
+   "id": "tunnel",
+   "type": "plain",
+   "name": "Tunnel",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 120,
+     "y": 60
+    },
+    {
+     "x": 130,
+     "y": 60
+    },
+    {
+     "x": 130,
+     "y": 70
+    },
+    {
+     "x": 120,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "banner-straight",
+   "type": "property",
+   "name": "Banner Straight",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 110,
+     "y": 60
+    },
+    {
+     "x": 120,
+     "y": 60
+    },
+    {
+     "x": 120,
+     "y": 70
+    },
+    {
+     "x": 110,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "sponsors",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "hairpin",
+   "type": "plain",
+   "name": "Hairpin",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 100,
+     "y": 60
+    },
+    {
+     "x": 110,
+     "y": 60
+    },
+    {
+     "x": 110,
+     "y": 70
+    },
+    {
+     "x": 100,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "logo-loop",
+   "type": "property",
+   "name": "Logo Loop",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 90,
+     "y": 60
+    },
+    {
+     "x": 100,
+     "y": 60
+    },
+    {
+     "x": 100,
+     "y": 70
+    },
+    {
+     "x": 90,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "sponsors",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "billboard-bend",
+   "type": "property",
+   "name": "Billboard Bend",
+   "color": "#ef5350",
+   "shape": [
+    {
+     "x": 80,
+     "y": 60
+    },
+    {
+     "x": 90,
+     "y": 60
+    },
+    {
+     "x": 90,
+     "y": 70
+    },
+    {
+     "x": 80,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 260,
+    "rent": 26,
+    "group": "sponsors",
+    "house_cost": 150,
+    "house_rents": [
+     104,
+     260,
+     572,
+     832,
+     1092
+    ]
+   }
+  },
+  {
+   "id": "red-garage",
+   "type": "property",
+   "name": "Red Garage",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 80,
+     "y": 60
+    },
+    {
+     "x": 80,
+     "y": 70
+    },
+    {
+     "x": 70,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "teams",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "police-raid",
+   "type": "go_to_prison",
+   "name": "Police Raid",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 70,
+     "y": 70
+    },
+    {
+     "x": 60,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "blue-garage",
+   "type": "property",
+   "name": "Blue Garage",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 70
+    },
+    {
+     "x": 50,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "teams",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "slipstream",
+   "type": "plain",
+   "name": "Slipstream",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 60
+    },
+    {
+     "x": 50,
+     "y": 70
+    },
+    {
+     "x": 40,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "white-garage",
+   "type": "property",
+   "name": "White Garage",
+   "color": "#ffee58",
+   "shape": [
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 60
+    },
+    {
+     "x": 40,
+     "y": 70
+    },
+    {
+     "x": 30,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 310,
+    "rent": 31,
+    "group": "teams",
+    "house_cost": 150,
+    "house_rents": [
+     124,
+     310,
+     682,
+     992,
+     1302
+    ]
+   }
+  },
+  {
+   "id": "repair-bill",
+   "type": "tax",
+   "name": "Repair Bill",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 60
+    },
+    {
+     "x": 30,
+     "y": 70
+    },
+    {
+     "x": 20,
+     "y": 70
+    }
+   ],
+   "props": {
+    "amount": 150
+   }
+  },
+  {
+   "id": "north-stand",
+   "type": "property",
+   "name": "North Stand",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 60
+    },
+    {
+     "x": 20,
+     "y": 70
+    },
+    {
+     "x": 10,
+     "y": 70
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "stands",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "fan-zone",
+   "type": "plain",
+   "name": "Fan Zone",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 10,
+     "y": 70
+    },
+    {
+     "x": 0,
+     "y": 70
+    }
+   ]
+  },
+  {
+   "id": "east-stand",
+   "type": "property",
+   "name": "East Stand",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 0,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 60
+    },
+    {
+     "x": 0,
+     "y": 60
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "stands",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "back-straight",
+   "type": "plain",
+   "name": "Back Straight",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "flag-tower",
+   "type": "plain",
+   "name": "Flag Tower",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 0,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "south-stand",
+   "type": "property",
+   "name": "South Stand",
+   "color": "#66bb6a",
+   "shape": [
+    {
+     "x": 0,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 350,
+    "rent": 35,
+    "group": "stands",
+    "house_cost": 200,
+    "house_rents": [
+     140,
+     350,
+     770,
+     1120,
+     1470
+    ]
+   }
+  },
+  {
+   "id": "bronze-step",
+   "type": "property",
+   "name": "Bronze Step",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 0,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 400,
+    "rent": 40,
+    "group": "podium",
+    "house_cost": 200,
+    "house_rents": [
+     160,
+     400,
+     880,
+     1280,
+     1680
+    ]
+   }
+  },
+  {
+   "id": "pit-entry-road",
+   "type": "plain",
+   "name": "Pit Entry Road",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 10
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 60,
+     "y": 20
+    }
+   ]
+  },
+  {
+   "id": "silver-step",
+   "type": "property",
+   "name": "Silver Step",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 60,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 20
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 60,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 400,
+    "rent": 40,
+    "group": "podium",
+    "house_cost": 200,
+    "house_rents": [
+     160,
+     400,
+     880,
+     1280,
+     1680
+    ]
+   }
+  },
+  {
+   "id": "pit-stall",
+   "type": "plain",
+   "name": "Pit Stall",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 30
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 60,
+     "y": 40
+    }
+   ]
+  },
+  {
+   "id": "golden-step",
+   "type": "property",
+   "name": "Golden Step",
+   "color": "#5c6bc0",
+   "shape": [
+    {
+     "x": 60,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 40
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 60,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 400,
+    "rent": 40,
+    "group": "podium",
+    "house_cost": 200,
+    "house_rents": [
+     160,
+     400,
+     880,
+     1280,
+     1680
+    ]
+   }
+  },
+  {
+   "id": "pit-exit",
+   "type": "plain",
+   "name": "Pit Exit",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 60,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 50
+    },
+    {
+     "x": 70,
+     "y": 60
+    },
+    {
+     "x": 60,
+     "y": 60
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "starting-grid",
+   "to": "kart-corner"
+  },
+  {
+   "from": "kart-corner",
+   "to": "paddock"
+  },
+  {
+   "from": "paddock",
+   "to": "gravel-bend"
+  },
+  {
+   "from": "gravel-bend",
+   "to": "entry-fee"
+  },
+  {
+   "from": "entry-fee",
+   "to": "tyre-stack"
+  },
+  {
+   "from": "tyre-stack",
+   "to": "rubber-road"
+  },
+  {
+   "from": "rubber-road",
+   "to": "pressure-point",
+   "direction": "east"
+  },
+  {
+   "from": "pressure-point",
+   "to": "chicane"
+  },
+  {
+   "from": "chicane",
+   "to": "fuel-depot"
+  },
+  {
+   "from": "fuel-depot",
+   "to": "octane-alley"
+  },
+  {
+   "from": "octane-alley",
+   "to": "nitro-lane"
+  },
+  {
+   "from": "nitro-lane",
+   "to": "lockup"
+  },
+  {
+   "from": "lockup",
+   "to": "piston-place"
+  },
+  {
+   "from": "piston-place",
+   "to": "grandstand-view"
+  },
+  {
+   "from": "grandstand-view",
+   "to": "turbo-turn"
+  },
+  {
+   "from": "turbo-turn",
+   "to": "marshal-post"
+  },
+  {
+   "from": "marshal-post",
+   "to": "gearbox-way"
+  },
+  {
+   "from": "gearbox-way",
+   "to": "tunnel"
+  },
+  {
+   "from": "tunnel",
+   "to": "banner-straight"
+  },
+  {
+   "from": "banner-straight",
+   "to": "hairpin"
+  },
+  {
+   "from": "hairpin",
+   "to": "logo-loop"
+  },
+  {
+   "from": "logo-loop",
+   "to": "billboard-bend"
+  },
+  {
+   "from": "billboard-bend",
+   "to": "red-garage"
+  },
+  {
+   "from": "red-garage",
+   "to": "police-raid"
+  },
+  {
+   "from": "police-raid",
+   "to": "blue-garage"
+  },
+  {
+   "from": "blue-garage",
+   "to": "slipstream"
+  },
+  {
+   "from": "slipstream",
+   "to": "white-garage"
+  },
+  {
+   "from": "white-garage",
+   "to": "repair-bill"
+  },
+  {
+   "from": "repair-bill",
+   "to": "north-stand"
+  },
+  {
+   "from": "north-stand",
+   "to": "fan-zone"
+  },
+  {
+   "from": "fan-zone",
+   "to": "east-stand"
+  },
+  {
+   "from": "east-stand",
+   "to": "back-straight"
+  },
+  {
+   "from": "back-straight",
+   "to": "flag-tower"
+  },
+  {
+   "from": "flag-tower",
+   "to": "south-stand"
+  },
+  {
+   "from": "south-stand",
+   "to": "bronze-step"
+  },
+  {
+   "from": "bronze-step",
+   "to": "starting-grid"
+  },
+  {
+   "from": "rubber-road",
+   "to": "pit-entry-road",
+   "direction": "south"
+  },
+  {
+   "from": "pit-entry-road",
+   "to": "silver-step"
+  },
+  {
+   "from": "silver-step",
+   "to": "pit-stall"
+  },
+  {
+   "from": "pit-stall",
+   "to": "golden-step"
+  },
+  {
+   "from": "golden-step",
+   "to": "pit-exit"
+  },
+  {
+   "from": "pit-exit",
+   "to": "police-raid"
+  }
+ ],
+ "settings": {
+  "start_cash": 1800,
+  "start_bonus": 300,
+  "dice_count": 2
+ }
+}

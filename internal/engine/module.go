@@ -12,7 +12,11 @@ import (
 //   - Action adds a move a player can make.
 //   - Guard forbids moves, also those of other modules.
 //   - On reacts to events, or changes their outcome.
+//   - Factor adds a measure to the ranking.
 type Module func(r *Registry)
+
+// AnyPhase marks an action that exists in every phase.
+const AnyPhase = "*"
 
 // Action is a move a player can make.
 type Action struct {
@@ -37,6 +41,7 @@ type Registry struct{ r *registry }
 type registry struct {
 	actions []Action
 	guards  []Guard
+	factors []Factor
 	hooks   map[reflect.Type][]any
 }
 
@@ -57,6 +62,16 @@ func (r *Registry) Action(a Action) {
 // Guard adds a restriction.
 func (r *Registry) Guard(g Guard) {
 	r.r.guards = append(r.r.guards, g)
+}
+
+// Factor adds a measure to the ranking.
+func (r *Registry) Factor(f Factor) {
+	for _, other := range r.r.factors {
+		if other.Name == f.Name {
+			panic(fmt.Sprintf("engine: duplicate ranking factor %q", f.Name))
+		}
+	}
+	r.r.factors = append(r.r.factors, f)
 }
 
 // On runs hook whenever an event of type E is emitted. The hook may

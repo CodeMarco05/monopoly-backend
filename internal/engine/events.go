@@ -2,6 +2,26 @@ package engine
 
 import "github.com/CodeMarco05/monopoly-backend/internal/board"
 
+// Rolling is emitted after a player rolled. Hooks can change the dice.
+type Rolling struct {
+	Player *Player
+	Dice   []int
+}
+
+// Hazard asks whether ending a move on a field would cost the player
+// something. Rules that take something set Costs.
+type Hazard struct {
+	Player *Player
+	Field  board.Field
+	Costs  bool
+}
+
+// Pricing is emitted before a property is offered for sale.
+type Pricing struct {
+	Field board.Field
+	Price int
+}
+
 // TurnEnding is emitted before the turn passes to the next player.
 type TurnEnding struct{ Player *Player }
 

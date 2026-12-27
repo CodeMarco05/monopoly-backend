@@ -58,7 +58,6 @@ func TestGameLifecycle(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	wantErr(t, s.Start(ctx, game.ID, owner), ErrNotEnoughPlayers)
 	wantErr(t, s.Join(ctx, game.ID, guest, "nope"), ErrWrongPassword)
 	wantErr(t, s.Join(ctx, game.ID, guest, "secret"), nil)
 	wantErr(t, s.Start(ctx, game.ID, guest), ErrForbidden)
@@ -66,7 +65,7 @@ func TestGameLifecycle(t *testing.T) {
 	wantErr(t, s.Join(ctx, game.ID, stranger, "secret"), ErrWrongStatus)
 	wantErr(t, s.Join(ctx, game.ID, guest, ""), nil) // rejoin
 
-	options, err := s.Options(ctx, game.ID, owner)
+	_, options, err := s.Options(ctx, game.ID, owner)
 	wantErr(t, err, nil)
 	if len(options) == 0 {
 		t.Fatal("owner has no options on the first turn")
@@ -133,4 +132,33 @@ func TestPlayerLimit(t *testing.T) {
 
 	_, err := s.Create(ctx, u[0], NewGame{Name: "x", MaxPlayers: 1, MapID: mapID})
 	wantErr(t, err, ErrInvalidInput)
+}
+
+func TestSoloGame(t *testing.T) {
+	ctx := t.Context()
+	s, u := setup(t, 1)
+
+	game, err := s.Create(ctx, u[0], NewGame{Name: "solo", MapID: newMap(t, s, u[0])})
+	wantErr(t, err, nil)
+	wantErr(t, s.Start(ctx, game.ID, u[0]), nil)
+	_, err = s.Act(ctx, game.ID, u[0], Move{BaseVersion: 1, Action: "roll"})
+	wantErr(t, err, nil)
+
+	stats, err := s.q.GetUserStats(ctx, u[0])
+	wantErr(t, err, nil)
+	if stats.GamesStarted != 1 || stats.DiceRolls != 1 {
+		t.Fatalf("unexpected stats: %+v", stats)
+	}
+
+	// Deleting a running game removes its players and states.
+	wantErr(t, s.Delete(ctx, game.ID, uuid.New()), ErrForbidden)
+	wantErr(t, s.Delete(ctx, game.ID, u[0]), nil)
+	wantErr(t, s.Delete(ctx, game.ID, u[0]), ErrNotFound)
+	states, err := s.q.ListStates(ctx, game.ID)
+	wantErr(t, err, nil)
+	players, err := s.q.ListPlayers(ctx, game.ID)
+	wantErr(t, err, nil)
+	if len(states) != 0 || len(players) != 0 {
+		t.Fatalf("left over: %d states, %d players", len(states), len(players))
+	}
 }

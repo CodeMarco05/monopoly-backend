@@ -25,6 +25,8 @@ type Context struct {
 	Dice  func(count, sides int) []int
 
 	engine *Engine
+	// described caches properties while the ranking is computed.
+	described map[string]*PropertyInfo
 }
 
 // Allowed reports whether no rule forbids the player this action.
@@ -98,6 +100,15 @@ func (e *Engine) Options(m board.Map, s State, playerID uuid.UUID) []Option {
 	return options
 }
 
+// NewState returns the first state of a game, with its ranking.
+func (e *Engine) NewState(m board.Map, ids []uuid.UUID) (State, error) {
+	s := NewState(m, ids)
+	c := &Context{State: &s, Board: m, Dice: e.Dice, engine: e}
+	standings, err := c.standings()
+	s.Standings = standings
+	return s, err
+}
+
 // Apply performs an action and returns the new state. The given state is
 // not changed, also not if a rule fails halfway.
 func (e *Engine) Apply(m board.Map, s State, playerID uuid.UUID, name string, params json.RawMessage) (State, error) {
@@ -105,6 +116,7 @@ func (e *Engine) Apply(m board.Map, s State, playerID uuid.UUID, name string, pa
 	if err != nil {
 		return State{}, err
 	}
+	next.Log = []Entry{} // only this move
 	c := &Context{State: &next, Board: m, Dice: e.Dice, engine: e}
 	p := next.Player(playerID)
 	if p == nil {
@@ -115,6 +127,9 @@ func (e *Engine) Apply(m board.Map, s State, playerID uuid.UUID, name string, pa
 			if err := a.Apply(c, p, params); err != nil {
 				return State{}, err
 			}
+			if next.Standings, err = c.standings(); err != nil {
+				return State{}, err
+			}
 			return next, nil
 		}
 	}
@@ -122,7 +137,7 @@ func (e *Engine) Apply(m board.Map, s State, playerID uuid.UUID, name string, pa
 }
 
 func (e *Engine) usable(c *Context, p *Player, a Action) bool {
-	return a.Phase == c.Phase().Name && c.Allowed(p, a.Name) && a.Available(c, p)
+	return (a.Phase == AnyPhase || a.Phase == c.Phase().Name) && c.Allowed(p, a.Name) && a.Available(c, p)
 }
 
 // decode reads the parameters of an action.

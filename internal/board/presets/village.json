@@ -1,0 +1,583 @@
+{
+ "start": "village-gate",
+ "fields": [
+  {
+   "id": "village-gate",
+   "type": "plain",
+   "name": "Village Gate",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 0,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 10,
+     "y": 50
+    },
+    {
+     "x": 0,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "mill-lane",
+   "type": "property",
+   "name": "Mill Lane",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 0,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 60,
+    "rent": 6,
+    "group": "mill",
+    "house_cost": 50,
+    "house_rents": [
+     24,
+     60,
+     132,
+     192,
+     252
+    ]
+   }
+  },
+  {
+   "id": "bakery-row",
+   "type": "property",
+   "name": "Bakery Row",
+   "color": "#8d6e63",
+   "shape": [
+    {
+     "x": 0,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 10,
+     "y": 30
+    },
+    {
+     "x": 0,
+     "y": 30
+    }
+   ],
+   "props": {
+    "price": 70,
+    "rent": 7,
+    "group": "mill",
+    "house_cost": 50,
+    "house_rents": [
+     28,
+     70,
+     154,
+     224,
+     294
+    ]
+   }
+  },
+  {
+   "id": "toll-bridge",
+   "type": "tax",
+   "name": "Toll Bridge",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 0,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 20
+    },
+    {
+     "x": 0,
+     "y": 20
+    }
+   ],
+   "props": {
+    "amount": 50
+   }
+  },
+  {
+   "id": "lockup",
+   "type": "prison",
+   "name": "Lockup",
+   "color": "#78909c",
+   "shape": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 10,
+     "y": 10
+    },
+    {
+     "x": 0,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "orchard-way",
+   "type": "property",
+   "name": "Orchard Way",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 10,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 20,
+     "y": 10
+    },
+    {
+     "x": 10,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 100,
+    "rent": 10,
+    "group": "orchard",
+    "house_cost": 50,
+    "house_rents": [
+     40,
+     100,
+     220,
+     320,
+     420
+    ]
+   }
+  },
+  {
+   "id": "cider-yard",
+   "type": "property",
+   "name": "Cider Yard",
+   "color": "#4fc3f7",
+   "shape": [
+    {
+     "x": 20,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 30,
+     "y": 10
+    },
+    {
+     "x": 20,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 110,
+    "rent": 11,
+    "group": "orchard",
+    "house_cost": 50,
+    "house_rents": [
+     44,
+     110,
+     242,
+     352,
+     462
+    ]
+   }
+  },
+  {
+   "id": "village-green",
+   "type": "plain",
+   "name": "Village Green",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 30,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 30,
+     "y": 10
+    }
+   ]
+  },
+  {
+   "id": "chapel-street",
+   "type": "property",
+   "name": "Chapel Street",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 40,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 0
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 40,
+     "y": 10
+    }
+   ],
+   "props": {
+    "price": 140,
+    "rent": 14,
+    "group": "chapel",
+    "house_cost": 100,
+    "house_rents": [
+     56,
+     140,
+     308,
+     448,
+     588
+    ]
+   }
+  },
+  {
+   "id": "bell-court",
+   "type": "property",
+   "name": "Bell Court",
+   "color": "#ec407a",
+   "shape": [
+    {
+     "x": 40,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 10
+    },
+    {
+     "x": 50,
+     "y": 20
+    },
+    {
+     "x": 40,
+     "y": 20
+    }
+   ],
+   "props": {
+    "price": 150,
+    "rent": 15,
+    "group": "chapel",
+    "house_cost": 100,
+    "house_rents": [
+     60,
+     150,
+     330,
+     480,
+     630
+    ]
+   }
+  },
+  {
+   "id": "police-raid",
+   "type": "go_to_prison",
+   "name": "Police Raid",
+   "color": "#455a64",
+   "shape": [
+    {
+     "x": 40,
+     "y": 20
+    },
+    {
+     "x": 50,
+     "y": 20
+    },
+    {
+     "x": 50,
+     "y": 30
+    },
+    {
+     "x": 40,
+     "y": 30
+    }
+   ]
+  },
+  {
+   "id": "fisher-quay",
+   "type": "property",
+   "name": "Fisher Quay",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 40,
+     "y": 30
+    },
+    {
+     "x": 50,
+     "y": 30
+    },
+    {
+     "x": 50,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 40
+    }
+   ],
+   "props": {
+    "price": 180,
+    "rent": 18,
+    "group": "quay",
+    "house_cost": 100,
+    "house_rents": [
+     72,
+     180,
+     396,
+     576,
+     756
+    ]
+   }
+  },
+  {
+   "id": "old-well",
+   "type": "plain",
+   "name": "Old Well",
+   "color": "#eceff1",
+   "shape": [
+    {
+     "x": 40,
+     "y": 40
+    },
+    {
+     "x": 50,
+     "y": 40
+    },
+    {
+     "x": 50,
+     "y": 50
+    },
+    {
+     "x": 40,
+     "y": 50
+    }
+   ]
+  },
+  {
+   "id": "lantern-pier",
+   "type": "property",
+   "name": "Lantern Pier",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 30,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 40
+    },
+    {
+     "x": 40,
+     "y": 50
+    },
+    {
+     "x": 30,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 200,
+    "rent": 20,
+    "group": "quay",
+    "house_cost": 100,
+    "house_rents": [
+     80,
+     200,
+     440,
+     640,
+     840
+    ]
+   }
+  },
+  {
+   "id": "harvest-tax",
+   "type": "tax",
+   "name": "Harvest Tax",
+   "color": "#b0bec5",
+   "shape": [
+    {
+     "x": 20,
+     "y": 40
+    },
+    {
+     "x": 30,
+     "y": 40
+    },
+    {
+     "x": 30,
+     "y": 50
+    },
+    {
+     "x": 20,
+     "y": 50
+    }
+   ],
+   "props": {
+    "amount": 80
+   }
+  },
+  {
+   "id": "ferry-steps",
+   "type": "property",
+   "name": "Ferry Steps",
+   "color": "#ffa726",
+   "shape": [
+    {
+     "x": 10,
+     "y": 40
+    },
+    {
+     "x": 20,
+     "y": 40
+    },
+    {
+     "x": 20,
+     "y": 50
+    },
+    {
+     "x": 10,
+     "y": 50
+    }
+   ],
+   "props": {
+    "price": 220,
+    "rent": 22,
+    "group": "quay",
+    "house_cost": 100,
+    "house_rents": [
+     88,
+     220,
+     484,
+     704,
+     924
+    ]
+   }
+  }
+ ],
+ "connections": [
+  {
+   "from": "village-gate",
+   "to": "mill-lane"
+  },
+  {
+   "from": "mill-lane",
+   "to": "bakery-row"
+  },
+  {
+   "from": "bakery-row",
+   "to": "toll-bridge"
+  },
+  {
+   "from": "toll-bridge",
+   "to": "lockup"
+  },
+  {
+   "from": "lockup",
+   "to": "orchard-way"
+  },
+  {
+   "from": "orchard-way",
+   "to": "cider-yard"
+  },
+  {
+   "from": "cider-yard",
+   "to": "village-green"
+  },
+  {
+   "from": "village-green",
+   "to": "chapel-street"
+  },
+  {
+   "from": "chapel-street",
+   "to": "bell-court"
+  },
+  {
+   "from": "bell-court",
+   "to": "police-raid"
+  },
+  {
+   "from": "police-raid",
+   "to": "fisher-quay"
+  },
+  {
+   "from": "fisher-quay",
+   "to": "old-well"
+  },
+  {
+   "from": "old-well",
+   "to": "lantern-pier"
+  },
+  {
+   "from": "lantern-pier",
+   "to": "harvest-tax"
+  },
+  {
+   "from": "harvest-tax",
+   "to": "ferry-steps"
+  },
+  {
+   "from": "ferry-steps",
+   "to": "village-gate"
+  }
+ ],
+ "settings": {
+  "start_cash": 800,
+  "start_bonus": 100,
+  "dice_count": 1
+ }
+}
