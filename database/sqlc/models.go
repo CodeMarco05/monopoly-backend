@@ -24,6 +24,7 @@ type Game struct {
 	FinishedAt   sql.NullTime   `json:"finished_at"`
 	MapID        uuid.NullUUID  `json:"map_id"`
 	Board        string         `json:"board"`
+	JoinCode     sql.NullString `json:"join_code"`
 }
 
 type GamePlayer struct {
@@ -69,4 +70,11 @@ type UserStat struct {
 	PropertiesBought int64     `json:"properties_bought"`
 	RentCollected    int64     `json:"rent_collected"`
 	RentPaid         int64     `json:"rent_paid"`
+	GamesStarted     int64     `json:"games_started"`
+	DiceRolls        int64     `json:"dice_rolls"`
+	StartsPassed     int64     `json:"starts_passed"`
+	AuctionsWon      int64     `json:"auctions_won"`
+	HousesBuilt      int64     `json:"houses_built"`
+	TaxesPaid        int64     `json:"taxes_paid"`
+	PrisonVisits     int64     `json:"prison_visits"`
 }

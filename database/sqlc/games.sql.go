@@ -28,9 +28,9 @@ func (q *Queries) AddPlayer(ctx context.Context, arg AddPlayerParams) error {
 }
 
 const createGame = `-- name: CreateGame :one
-INSERT INTO games (id, name, owner_id, password_hash, max_players, map_id, board)
-VALUES (?, ?, ?, ?, ?, ?, ?)
-RETURNING id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board
+INSERT INTO games (id, name, owner_id, password_hash, max_players, map_id, board, join_code)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+RETURNING id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board, join_code
 `
 
 type CreateGameParams struct {
@@ -41,6 +41,7 @@ type CreateGameParams struct {
 	MaxPlayers   sql.NullInt64  `json:"max_players"`
 	MapID        uuid.NullUUID  `json:"map_id"`
 	Board        string         `json:"board"`
+	JoinCode     sql.NullString `json:"join_code"`
 }
 
 func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, error) {
@@ -52,6 +53,7 @@ func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, e
 		arg.MaxPlayers,
 		arg.MapID,
 		arg.Board,
+		arg.JoinCode,
 	)
 	var i Game
 	err := row.Scan(
@@ -67,8 +69,19 @@ func (q *Queries) CreateGame(ctx context.Context, arg CreateGameParams) (Game, e
 		&i.FinishedAt,
 		&i.MapID,
 		&i.Board,
+		&i.JoinCode,
 	)
 	return i, err
+}
+
+const deleteGame = `-- name: DeleteGame :exec
+DELETE FROM games WHERE id = ?
+`
+
+// Players and states go with it.
+func (q *Queries) DeleteGame(ctx context.Context, id uuid.UUID) error {
+	_, err := q.db.ExecContext(ctx, deleteGame, id)
+	return err
 }
 
 const finishGame = `-- name: FinishGame :exec
@@ -87,7 +100,7 @@ func (q *Queries) FinishGame(ctx context.Context, arg FinishGameParams) error {
 }
 
 const getGame = `-- name: GetGame :one
-SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board FROM games WHERE id = ?
+SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board, join_code FROM games WHERE id = ?
 `
 
 func (q *Queries) GetGame(ctx context.Context, id uuid.UUID) (Game, error) {
@@ -106,6 +119,32 @@ func (q *Queries) GetGame(ctx context.Context, id uuid.UUID) (Game, error) {
 		&i.FinishedAt,
 		&i.MapID,
 		&i.Board,
+		&i.JoinCode,
+	)
+	return i, err
+}
+
+const getGameByCode = `-- name: GetGameByCode :one
+SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board, join_code FROM games WHERE join_code = ?
+`
+
+func (q *Queries) GetGameByCode(ctx context.Context, joinCode sql.NullString) (Game, error) {
+	row := q.db.QueryRowContext(ctx, getGameByCode, joinCode)
+	var i Game
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.OwnerID,
+		&i.PasswordHash,
+		&i.MaxPlayers,
+		&i.Status,
+		&i.WinnerID,
+		&i.CreatedAt,
+		&i.StartedAt,
+		&i.FinishedAt,
+		&i.MapID,
+		&i.Board,
+		&i.JoinCode,
 	)
 	return i, err
 }
@@ -126,6 +165,49 @@ func (q *Queries) GetLatestState(ctx context.Context, gameID uuid.UUID) (GameSta
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const listPlayerProfiles = `-- name: ListPlayerProfiles :many
+SELECT users.id, users.username, users.display_name, game_players.seat
+FROM game_players
+JOIN users ON users.id = game_players.user_id
+WHERE game_players.game_id = ?
+ORDER BY game_players.seat
+`
+
+type ListPlayerProfilesRow struct {
+	ID          uuid.UUID `json:"id"`
+	Username    string    `json:"username"`
+	DisplayName string    `json:"display_name"`
+	Seat        int64     `json:"seat"`
+}
+
+func (q *Queries) ListPlayerProfiles(ctx context.Context, gameID uuid.UUID) ([]ListPlayerProfilesRow, error) {
+	rows, err := q.db.QueryContext(ctx, listPlayerProfiles, gameID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListPlayerProfilesRow{}
+	for rows.Next() {
+		var i ListPlayerProfilesRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.DisplayName,
+			&i.Seat,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listPlayers = `-- name: ListPlayers :many
@@ -194,8 +276,47 @@ func (q *Queries) ListStates(ctx context.Context, gameID uuid.UUID) ([]GameState
 	return items, nil
 }
 
+const listStatesAfter = `-- name: ListStatesAfter :many
+SELECT game_id, version, actor_id, "action", state, created_at FROM game_states WHERE game_id = ? AND version > ? ORDER BY version
+`
+
+type ListStatesAfterParams struct {
+	GameID  uuid.UUID `json:"game_id"`
+	Version int64     `json:"version"`
+}
+
+func (q *Queries) ListStatesAfter(ctx context.Context, arg ListStatesAfterParams) ([]GameState, error) {
+	rows, err := q.db.QueryContext(ctx, listStatesAfter, arg.GameID, arg.Version)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []GameState{}
+	for rows.Next() {
+		var i GameState
+		if err := rows.Scan(
+			&i.GameID,
+			&i.Version,
+			&i.ActorID,
+			&i.Action,
+			&i.State,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listUserGames = `-- name: ListUserGames :many
-SELECT games.id, games.name, games.owner_id, games.password_hash, games.max_players, games.status, games.winner_id, games.created_at, games.started_at, games.finished_at, games.map_id, games.board FROM games
+SELECT games.id, games.name, games.owner_id, games.password_hash, games.max_players, games.status, games.winner_id, games.created_at, games.started_at, games.finished_at, games.map_id, games.board, games.join_code FROM games
 JOIN game_players ON game_players.game_id = games.id
 WHERE game_players.user_id = ?
 ORDER BY games.created_at DESC
@@ -224,6 +345,7 @@ func (q *Queries) ListUserGames(ctx context.Context, userID uuid.UUID) ([]Game, 
 			&i.FinishedAt,
 			&i.MapID,
 			&i.Board,
+			&i.JoinCode,
 		); err != nil {
 			return nil, err
 		}
@@ -239,7 +361,7 @@ func (q *Queries) ListUserGames(ctx context.Context, userID uuid.UUID) ([]Game, 
 }
 
 const listWaitingGames = `-- name: ListWaitingGames :many
-SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board FROM games WHERE status = 'waiting' ORDER BY created_at DESC
+SELECT id, name, owner_id, password_hash, max_players, status, winner_id, created_at, started_at, finished_at, map_id, board, join_code FROM games WHERE status = 'waiting' ORDER BY created_at DESC
 `
 
 func (q *Queries) ListWaitingGames(ctx context.Context) ([]Game, error) {
@@ -264,6 +386,7 @@ func (q *Queries) ListWaitingGames(ctx context.Context) ([]Game, error) {
 			&i.FinishedAt,
 			&i.MapID,
 			&i.Board,
+			&i.JoinCode,
 		); err != nil {
 			return nil, err
 		}
@@ -276,6 +399,20 @@ func (q *Queries) ListWaitingGames(ctx context.Context) ([]Game, error) {
 		return nil, err
 	}
 	return items, nil
+}
+
+const removePlayer = `-- name: RemovePlayer :exec
+DELETE FROM game_players WHERE game_id = ? AND user_id = ?
+`
+
+type RemovePlayerParams struct {
+	GameID uuid.UUID `json:"game_id"`
+	UserID uuid.UUID `json:"user_id"`
+}
+
+func (q *Queries) RemovePlayer(ctx context.Context, arg RemovePlayerParams) error {
+	_, err := q.db.ExecContext(ctx, removePlayer, arg.GameID, arg.UserID)
+	return err
 }
 
 const saveState = `-- name: SaveState :one
@@ -310,6 +447,20 @@ func (q *Queries) SaveState(ctx context.Context, arg SaveStateParams) (GameState
 		&i.CreatedAt,
 	)
 	return i, err
+}
+
+const setJoinCode = `-- name: SetJoinCode :exec
+UPDATE games SET join_code = ? WHERE id = ?
+`
+
+type SetJoinCodeParams struct {
+	JoinCode sql.NullString `json:"join_code"`
+	ID       uuid.UUID      `json:"id"`
+}
+
+func (q *Queries) SetJoinCode(ctx context.Context, arg SetJoinCodeParams) error {
+	_, err := q.db.ExecContext(ctx, setJoinCode, arg.JoinCode, arg.ID)
+	return err
 }
 
 const startGame = `-- name: StartGame :exec

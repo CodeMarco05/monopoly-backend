@@ -3,9 +3,13 @@ module github.com/CodeMarco05/monopoly-backend
 go 1.27.4
 
 require (
+	github.com/coreos/go-oidc/v3 v3.22.0
+	github.com/go-jose/go-jose/v4 v4.1.8
 	github.com/google/uuid v1.6.0
+	github.com/lmittmann/tint v1.2.1
 	github.com/pressly/goose/v3 v3.30.2
 	golang.org/x/crypto v0.62.0
+	golang.org/x/oauth2 v0.36.0
 	modernc.org/sqlite v1.64.0
 )
 

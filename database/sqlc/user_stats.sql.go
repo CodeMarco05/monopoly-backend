@@ -19,9 +19,16 @@ UPDATE user_stats SET
     bankruptcies      = bankruptcies + ?4,
     properties_bought = properties_bought + ?5,
     rent_collected    = rent_collected + ?6,
-    rent_paid         = rent_paid + ?7
-WHERE user_id = ?8
-RETURNING user_id, games_played, games_won, games_lost, bankruptcies, properties_bought, rent_collected, rent_paid
+    rent_paid         = rent_paid + ?7,
+    games_started     = games_started + ?8,
+    dice_rolls        = dice_rolls + ?9,
+    starts_passed     = starts_passed + ?10,
+    auctions_won      = auctions_won + ?11,
+    houses_built      = houses_built + ?12,
+    taxes_paid        = taxes_paid + ?13,
+    prison_visits     = prison_visits + ?14
+WHERE user_id = ?15
+RETURNING user_id, games_played, games_won, games_lost, bankruptcies, properties_bought, rent_collected, rent_paid, games_started, dice_rolls, starts_passed, auctions_won, houses_built, taxes_paid, prison_visits
 `
 
 type AddUserStatsParams struct {
@@ -32,10 +39,17 @@ type AddUserStatsParams struct {
 	PropertiesBought int64     `json:"properties_bought"`
 	RentCollected    int64     `json:"rent_collected"`
 	RentPaid         int64     `json:"rent_paid"`
+	GamesStarted     int64     `json:"games_started"`
+	DiceRolls        int64     `json:"dice_rolls"`
+	StartsPassed     int64     `json:"starts_passed"`
+	AuctionsWon      int64     `json:"auctions_won"`
+	HousesBuilt      int64     `json:"houses_built"`
+	TaxesPaid        int64     `json:"taxes_paid"`
+	PrisonVisits     int64     `json:"prison_visits"`
 	UserID           uuid.UUID `json:"user_id"`
 }
 
-// Adds the results of a game to the totals.
+// Adds to the totals.
 func (q *Queries) AddUserStats(ctx context.Context, arg AddUserStatsParams) (UserStat, error) {
 	row := q.db.QueryRowContext(ctx, addUserStats,
 		arg.GamesPlayed,
@@ -45,6 +59,13 @@ func (q *Queries) AddUserStats(ctx context.Context, arg AddUserStatsParams) (Use
 		arg.PropertiesBought,
 		arg.RentCollected,
 		arg.RentPaid,
+		arg.GamesStarted,
+		arg.DiceRolls,
+		arg.StartsPassed,
+		arg.AuctionsWon,
+		arg.HousesBuilt,
+		arg.TaxesPaid,
+		arg.PrisonVisits,
 		arg.UserID,
 	)
 	var i UserStat
@@ -57,12 +78,19 @@ func (q *Queries) AddUserStats(ctx context.Context, arg AddUserStatsParams) (Use
 		&i.PropertiesBought,
 		&i.RentCollected,
 		&i.RentPaid,
+		&i.GamesStarted,
+		&i.DiceRolls,
+		&i.StartsPassed,
+		&i.AuctionsWon,
+		&i.HousesBuilt,
+		&i.TaxesPaid,
+		&i.PrisonVisits,
 	)
 	return i, err
 }
 
 const getUserStats = `-- name: GetUserStats :one
-SELECT user_id, games_played, games_won, games_lost, bankruptcies, properties_bought, rent_collected, rent_paid FROM user_stats WHERE user_id = ?
+SELECT user_id, games_played, games_won, games_lost, bankruptcies, properties_bought, rent_collected, rent_paid, games_started, dice_rolls, starts_passed, auctions_won, houses_built, taxes_paid, prison_visits FROM user_stats WHERE user_id = ?
 `
 
 func (q *Queries) GetUserStats(ctx context.Context, userID uuid.UUID) (UserStat, error) {
@@ -77,6 +105,13 @@ func (q *Queries) GetUserStats(ctx context.Context, userID uuid.UUID) (UserStat,
 		&i.PropertiesBought,
 		&i.RentCollected,
 		&i.RentPaid,
+		&i.GamesStarted,
+		&i.DiceRolls,
+		&i.StartsPassed,
+		&i.AuctionsWon,
+		&i.HousesBuilt,
+		&i.TaxesPaid,
+		&i.PrisonVisits,
 	)
 	return i, err
 }

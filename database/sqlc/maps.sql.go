@@ -47,6 +47,16 @@ func (q *Queries) CreateMap(ctx context.Context, arg CreateMapParams) (Map, erro
 	return i, err
 }
 
+const createSystemUser = `-- name: CreateSystemUser :exec
+INSERT INTO users (id, username, display_name) VALUES (?, 'system', 'Built-in')
+ON CONFLICT (id) DO NOTHING
+`
+
+func (q *Queries) CreateSystemUser(ctx context.Context, id uuid.UUID) error {
+	_, err := q.db.ExecContext(ctx, createSystemUser, id)
+	return err
+}
+
 const deleteMap = `-- name: DeleteMap :execrows
 DELETE FROM maps WHERE id = ? AND owner_id = ?
 `
@@ -159,4 +169,31 @@ func (q *Queries) UpdateMap(ctx context.Context, arg UpdateMapParams) (Map, erro
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const upsertPresetMap = `-- name: UpsertPresetMap :exec
+INSERT INTO maps (id, owner_id, name, public, definition)
+VALUES (?, ?, ?, TRUE, ?)
+ON CONFLICT (id) DO UPDATE SET
+    name       = excluded.name,
+    definition = excluded.definition,
+    updated_at = CURRENT_TIMESTAMP
+WHERE maps.name != excluded.name OR maps.definition != excluded.definition
+`
+
+type UpsertPresetMapParams struct {
+	ID         uuid.UUID `json:"id"`
+	OwnerID    uuid.UUID `json:"owner_id"`
+	Name       string    `json:"name"`
+	Definition string    `json:"definition"`
+}
+
+func (q *Queries) UpsertPresetMap(ctx context.Context, arg UpsertPresetMapParams) error {
+	_, err := q.db.ExecContext(ctx, upsertPresetMap,
+		arg.ID,
+		arg.OwnerID,
+		arg.Name,
+		arg.Definition,
+	)
+	return err
 }
