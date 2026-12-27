@@ -39,11 +39,16 @@ func Open(ctx context.Context, path string) (*sql.DB, error) {
 }
 
 func dsn(path string) string {
-	params := url.Values{"_pragma": {
-		"busy_timeout(5000)",
-		"foreign_keys(1)",
-		"journal_mode(WAL)",
-	}}
+	params := url.Values{
+		"_pragma": {
+			"busy_timeout(5000)",
+			"foreign_keys(1)",
+			"journal_mode(WAL)",
+		},
+		// Transactions take the write lock up front, so a check followed
+		// by a write (like the player limit) cannot race.
+		"_txlock": {"immediate"},
+	}
 	escaped := (&url.URL{Path: path}).EscapedPath()
 	return "file:" + escaped + "?" + params.Encode()
 }

@@ -31,6 +31,13 @@ internal/config/     settings from the environment
 internal/server/     HTTP server and routes
 internal/handler/    HTTP handlers
 internal/service/    business logic
+internal/engine/     game state, phases, statuses and actions
 internal/repository/ data access
 internal/domain/     core types
 ```
+
+## Adding a game option
+
+Define an `Action` in `internal/engine` (name, phase, `Available`, `Apply`)
+and include it in `Rules()`. New phases and player statuses carry their meta
+information in `Data`; see `auction.go` and `prison.go`.

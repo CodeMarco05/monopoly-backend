@@ -1,0 +1,117 @@
+// Package engine holds the game state and decides what players can do.
+// It knows nothing about HTTP or the database.
+package engine
+
+import (
+	"encoding/json"
+	"slices"
+
+	"github.com/google/uuid"
+)
+
+// State is the complete state of a running game. It is saved as JSON.
+type State struct {
+	Turn    int      `json:"turn"`    // counts up from 1
+	Current int      `json:"current"` // index into Players of whose turn it is
+	Players []Player `json:"players"` // in seat order
+	// Phases is a stack. The last one is active. An interruption like an
+	// auction is pushed on top and popped when it is over.
+	Phases []Phase `json:"phases"`
+}
+
+// Phase is a step of the game together with its meta information.
+type Phase struct {
+	Name string          `json:"name"`
+	Data json.RawMessage `json:"data,omitempty"`
+}
+
+// Player is the in-game state of one user.
+type Player struct {
+	ID       uuid.UUID `json:"id"`
+	Cash     int       `json:"cash"`
+	Lots     []string  `json:"lots"`
+	Statuses []Status  `json:"statuses"`
+}
+
+// Status is a condition a player is in, like being in prison, together
+// with its meta information. A player can have several.
+type Status struct {
+	Name      string          `json:"name"`
+	SinceTurn int             `json:"since_turn"`
+	Data      json.RawMessage `json:"data,omitempty"`
+}
+
+const startCash = 1500
+
+// NewState returns the first state of a game. ids are in seat order.
+func NewState(ids []uuid.UUID) State {
+	players := make([]Player, len(ids))
+	for i, id := range ids {
+		players[i] = Player{ID: id, Cash: startCash, Lots: []string{}, Statuses: []Status{}}
+	}
+	return State{Turn: 1, Players: players, Phases: []Phase{{Name: PhaseTurn}}}
+}
+
+// Phase returns the active phase.
+func (s *State) Phase() *Phase {
+	if len(s.Phases) == 0 {
+		return &Phase{}
+	}
+	return &s.Phases[len(s.Phases)-1]
+}
+
+// PushPhase interrupts the active phase with a new one.
+func (s *State) PushPhase(name string, data any) error {
+	raw, err := json.Marshal(data)
+	if err != nil {
+		return err
+	}
+	s.Phases = append(s.Phases, Phase{Name: name, Data: raw})
+	return nil
+}
+
+// PopPhase ends the active phase and returns to the one below.
+func (s *State) PopPhase() {
+	s.Phases = s.Phases[:len(s.Phases)-1]
+}
+
+// Player returns the player with the given ID, or nil.
+func (s *State) Player(id uuid.UUID) *Player {
+	for i := range s.Players {
+		if s.Players[i].ID == id {
+			return &s.Players[i]
+		}
+	}
+	return nil
+}
+
+// IsTurn reports whether it is this player's turn.
+func (s *State) IsTurn(id uuid.UUID) bool {
+	return s.Current < len(s.Players) && s.Players[s.Current].ID == id
+}
+
+// Status returns the player's status with this name, or nil.
+func (p *Player) Status(name string) *Status {
+	for i := range p.Statuses {
+		if p.Statuses[i].Name == name {
+			return &p.Statuses[i]
+		}
+	}
+	return nil
+}
+
+// SetStatus adds a status, replacing one with the same name.
+func (p *Player) SetStatus(name string, turn int, data any) error {
+	raw, err := json.Marshal(data)
+	if err != nil {
+		return err
+	}
+	p.RemoveStatus(name)
+	p.Statuses = append(p.Statuses, Status{Name: name, SinceTurn: turn, Data: raw})
+	return nil
+}
+
+// RemoveStatus removes the status with this name, if present.
+func (p *Player) RemoveStatus(name string) {
+	p.Statuses = slices.DeleteFunc(p.Statuses, func(s Status) bool { return s.Name == name })
+}

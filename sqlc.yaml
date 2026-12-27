@@ -14,3 +14,17 @@ sql:
             go_type: github.com/google/uuid.UUID
           - column: user_stats.user_id
             go_type: github.com/google/uuid.UUID
+          - column: games.id
+            go_type: github.com/google/uuid.UUID
+          - column: games.owner_id
+            go_type: github.com/google/uuid.UUID
+          - column: games.winner_id
+            go_type: github.com/google/uuid.NullUUID
+          - column: game_players.game_id
+            go_type: github.com/google/uuid.UUID
+          - column: game_players.user_id
+            go_type: github.com/google/uuid.UUID
+          - column: game_states.game_id
+            go_type: github.com/google/uuid.UUID
+          - column: game_states.actor_id
+            go_type: github.com/google/uuid.UUID

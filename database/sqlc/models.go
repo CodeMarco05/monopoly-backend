@@ -5,10 +5,40 @@
 package sqlc
 
 import (
+	"database/sql"
 	"time"
 
 	"github.com/google/uuid"
 )
+
+type Game struct {
+	ID           uuid.UUID      `json:"id"`
+	Name         string         `json:"name"`
+	OwnerID      uuid.UUID      `json:"owner_id"`
+	PasswordHash sql.NullString `json:"password_hash"`
+	MaxPlayers   sql.NullInt64  `json:"max_players"`
+	Status       string         `json:"status"`
+	WinnerID     uuid.NullUUID  `json:"winner_id"`
+	CreatedAt    time.Time      `json:"created_at"`
+	StartedAt    sql.NullTime   `json:"started_at"`
+	FinishedAt   sql.NullTime   `json:"finished_at"`
+}
+
+type GamePlayer struct {
+	GameID   uuid.UUID `json:"game_id"`
+	UserID   uuid.UUID `json:"user_id"`
+	Seat     int64     `json:"seat"`
+	JoinedAt time.Time `json:"joined_at"`
+}
+
+type GameState struct {
+	GameID    uuid.UUID `json:"game_id"`
+	Version   int64     `json:"version"`
+	ActorID   uuid.UUID `json:"actor_id"`
+	Action    string    `json:"action"`
+	State     string    `json:"state"`
+	CreatedAt time.Time `json:"created_at"`
+}
 
 type User struct {
 	ID          uuid.UUID `json:"id"`
