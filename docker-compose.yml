@@ -1,0 +1,21 @@
+# Settings come from your shell or from .env. See the README.
+services:
+  api:
+    build: .
+    image: monopoly-backend
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      OIDC_ISSUER: ${OIDC_ISSUER:?set OIDC_ISSUER to the URL of Pocket ID}
+      OIDC_AUDIENCE: ${OIDC_AUDIENCE:?set OIDC_AUDIENCE to the client ID}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      BOT_DELAY: ${BOT_DELAY:-1500ms}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
+      LOG_FILE: ${LOG_FILE:-}
+    volumes:
+      - data:/data
+
+volumes:
+  data:

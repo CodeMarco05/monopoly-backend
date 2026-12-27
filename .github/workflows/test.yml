@@ -1,0 +1,43 @@
+name: Test
+
+on:
+  push:
+
+# A newer push to the same branch replaces the run of the older one.
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Check formatting
+        run: |
+          files=$(gofmt -l .)
+          if [[ -n "$files" ]]; then
+            echo "::error::Not formatted with gofmt:"
+            echo "$files"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      # -short skips the game simulations: they run in a single goroutine, and
+      # with the race detector they take longer than the test timeout.
+      - name: Test for data races
+        run: go test -race -short ./...
