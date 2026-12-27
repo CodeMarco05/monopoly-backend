@@ -24,3 +24,17 @@ func TestLoad(t *testing.T) {
 		})
 	}
 }
+
+func TestLoadAddr(t *testing.T) {
+	for _, tt := range []struct{ host, port, want string }{
+		{want: ":8080"},
+		{port: "9000", want: ":9000"},
+		{host: "127.0.0.1", port: "9000", want: "127.0.0.1:9000"},
+	} {
+		t.Setenv("HOST", tt.host)
+		t.Setenv("PORT", tt.port)
+		if got := Load().Addr; got != tt.want {
+			t.Errorf("Addr = %q, want %q", got, tt.want)
+		}
+	}
+}
