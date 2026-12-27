@@ -5,6 +5,8 @@ import (
 	"slices"
 
 	"github.com/google/uuid"
+
+	"github.com/CodeMarco05/monopoly-backend/internal/board"
 )
 
 // ruleRanking is the key in the settings' rules that changes factor
@@ -39,6 +41,30 @@ type Standing struct {
 	Form   string    `json:"form"`
 	// Values are the measured factors, for showing and for statistics.
 	Values map[string]int `json:"values"`
+	// Points is what each factor added to the score, or took from it.
+	Points map[string]float64 `json:"points"`
+}
+
+// FactorWeight is how much a factor counts in a game.
+type FactorWeight struct {
+	Name   string `json:"name"`
+	Weight int    `json:"weight"`
+}
+
+// Factors lists the factors of the ranking with the weights of this map.
+func (e *Engine) Factors(m board.Map) []FactorWeight {
+	c := &Context{Board: m, engine: e}
+	var changed map[string]int
+	c.Rule(ruleRanking, &changed)
+
+	list := make([]FactorWeight, len(e.factors))
+	for i, f := range e.factors {
+		list[i] = FactorWeight{Name: f.Name, Weight: f.Weight}
+		if w, ok := changed[f.Name]; ok {
+			list[i].Weight = w
+		}
+	}
+	return list
 }
 
 // standings ranks all players, best first. Each factor is measured against
@@ -47,20 +73,17 @@ func (c *Context) standings() ([]Standing, error) {
 	c.described = map[string]*PropertyInfo{}
 	defer func() { c.described = nil }()
 
-	var weights map[string]int
-	c.Rule(ruleRanking, &weights)
-
 	result := make([]Standing, len(c.Players))
 	for i, p := range c.Players {
-		result[i] = Standing{Player: p.ID, Values: map[string]int{}}
+		result[i] = Standing{Player: p.ID, Values: map[string]int{}, Points: map[string]float64{}}
 	}
 	sums := make([]float64, len(c.Players))
 	total := 0
-	for _, f := range c.engine.factors {
-		weight := f.Weight
-		if w, ok := weights[f.Name]; ok {
-			weight = w
-		}
+	weights := c.engine.Factors(c.Board)
+	// The points need the sum of the weights, which is only known at the end.
+	parts := map[string][]float64{}
+	for n, f := range c.engine.factors {
+		weight := weights[n].Weight
 		highest := 0
 		for i := range c.Players {
 			v, err := f.Value(c, &c.Players[i])
@@ -74,8 +97,10 @@ func (c *Context) standings() ([]Standing, error) {
 			continue
 		}
 		total += max(weight, 0)
+		parts[f.Name] = make([]float64, len(result))
 		for i := range result {
-			sums[i] += float64(weight) * float64(max(result[i].Values[f.Name], 0)) / float64(highest)
+			parts[f.Name][i] = float64(weight) * float64(max(result[i].Values[f.Name], 0)) / float64(highest)
+			sums[i] += parts[f.Name][i]
 		}
 	}
 
@@ -83,6 +108,9 @@ func (c *Context) standings() ([]Standing, error) {
 	for i := range result {
 		if total > 0 {
 			result[i].Score = min(max(int(math.Round(100*sums[i]/float64(total))), 0), 100)
+			for name, part := range parts {
+				result[i].Points[name] = math.Round(1000*part[i]/float64(total)) / 10
+			}
 		}
 		average += float64(result[i].Score) / float64(len(result))
 	}

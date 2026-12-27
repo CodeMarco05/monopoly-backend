@@ -40,6 +40,7 @@ func routes(api *handler.API, extra ...map[string]http.HandlerFunc) http.Handler
 		"GET /games/{id}/board":          api.GameBoard,
 		"GET /games/{id}/fields/{field}": api.GameField,
 		"GET /games/{id}/replay":         api.GameReplay,
+		"GET /games/{id}/ranking":        api.GameRanking,
 		"GET /games/{id}/events":         api.GameEvents,
 	} {
 		mux.HandleFunc(pattern, api.Require(h))

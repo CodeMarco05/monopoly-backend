@@ -191,6 +191,14 @@ func (a *API) GameLoanQuote(w http.ResponseWriter, r *http.Request) {
 	respond(w, http.StatusOK, quote, err)
 }
 
+// GameRanking returns why the players ranked as they did, move by move.
+func (a *API) GameRanking(w http.ResponseWriter, r *http.Request) {
+	if id, ok := pathID(w, r); ok {
+		ranking, err := a.Games.Ranking(r.Context(), id, identity(r).ID)
+		respond(w, http.StatusOK, ranking, err)
+	}
+}
+
 // GameReplay returns all states of a game.
 func (a *API) GameReplay(w http.ResponseWriter, r *http.Request) {
 	if id, ok := pathID(w, r); ok {

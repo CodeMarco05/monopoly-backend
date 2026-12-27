@@ -158,6 +158,7 @@ func TestPlayOverHTTP(t *testing.T) {
 		t.Fatalf("unexpected state: %s", data)
 	}
 	call(guest, "GET", g+"/replay", "", 200, nil)
+	call(guest, "GET", g+"/ranking", "", 200, nil)
 	var detail struct {
 		Code string `json:"join_code"`
 	}

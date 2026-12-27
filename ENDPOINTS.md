@@ -455,6 +455,26 @@ you get **409**: reload and decide again. Returns the new state.
 All states, oldest first, and an empty list before the start. Public games:
 everyone. Private games: players only.
 
+### `GET /games/{id}/ranking`
+
+Why the players ranked as they did, after every move. Visible like the replay,
+and much smaller, so use it for charts and end-of-game screens. See
+[Ranking](#ranking).
+
+```json
+{ "factors": [{ "name": "cash", "weight": 2 }, { "name": "debt", "weight": -2 }],
+  "history": [
+    { "version": 2, "turn": 1,
+      "standings": [{ "player": "…", "rank": 1, "score": 63, "form": "ahead",
+                      "values": { "cash": 900, "debt": 540 },
+                      "points": { "cash": 33.3, "debt": -12 } }],
+      "stats": { "<player id>": { "dice_rolls": 1 } } }
+  ] }
+```
+
+`factors` are the categories with their weights in this game (the example is
+shortened). `stats` counts what each player did up to that move.
+
 ### `GET /games/{id}/events`
 
 See [Live updates](#live-updates).
@@ -714,7 +734,9 @@ draw how the game went.
 ```json
 [{ "player": "…", "rank": 1, "score": 82, "form": "ahead",
    "values": { "cash": 900, "property_value": 420, "rent_power": 60,
-               "buildings": 100, "debt": 0 } }]
+               "buildings": 100, "debt": 0 },
+   "points": { "cash": 28.6, "property_value": 28.6, "rent_power": 17.1,
+               "buildings": 7.7, "debt": 0 } }]
 ```
 
 - `score` is 0 to 100. Each value is compared with the player who has the most of
@@ -722,6 +744,10 @@ draw how the game went.
   debt −2.
 - `form` is `ahead`, `even` or `behind`: more than 10 points above or below the
   average.
+- `values` are the amounts per category, `points` what each added to or took from
+  the score. A category nobody has anything of has no points and does not count.
+  Because of rounding, and as the score stays within 0 to 100, the points may not
+  add up exactly.
 - Players with the same score share a `rank`.
 - New rules may add `values`.
 
